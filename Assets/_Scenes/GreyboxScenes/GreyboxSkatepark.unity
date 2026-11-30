@@ -403,9 +403,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e89f757cf7696d489118a5eef5436ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  maxSpeed: 20
   movementSpeed: 5
   deceleration: 3
+  timeAtMaxSpeed: 2
+  maxSpeeds: []
   paintSplatter: {fileID: 0}
   stunTimeOnHit: 0.25
   grapplingGun: {fileID: 842364861}
@@ -418,6 +419,9 @@ MonoBehaviour:
   mainCamera: {fileID: 0}
   kickBufferCounter: 0
   turnSpeed: 5
+  baseZoom: 5
+  zoomPerLevel: 1.5
+  zoomSpeed: 3
 --- !u!50 &319262993
 Rigidbody2D:
   serializedVersion: 5
@@ -76598,8 +76602,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
+      propertyPath: baseZoom
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
+      propertyPath: maxSpeed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
       propertyPath: turnSpeed
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
+      propertyPath: zoomSpeed
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
       propertyPath: mainCamera
@@ -76608,6 +76624,26 @@ PrefabInstance:
     - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
       propertyPath: kickBufferCounter
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
+      propertyPath: maxSpeeds.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
+      propertyPath: 'maxSpeeds.Array.data[0]'
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
+      propertyPath: 'maxSpeeds.Array.data[1]'
+      value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
+      propertyPath: 'maxSpeeds.Array.data[2]'
+      value: 30
+      objectReference: {fileID: 0}
+    - target: {fileID: 1269199198081262159, guid: 140a26592a4d6214a89507be075cff53, type: 3}
+      propertyPath: 'maxSpeeds.Array.data[3]'
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 8765037536082502563, guid: 140a26592a4d6214a89507be075cff53, type: 3}
       propertyPath: m_Name

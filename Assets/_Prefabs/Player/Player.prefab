@@ -616,11 +616,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e89f757cf7696d489118a5eef5436ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  maxSpeed: 20
   movementSpeed: 5
   deceleration: 3
+  timeAtMaxSpeed: 2
+  maxSpeeds: []
   paintSplatter: {fileID: 0}
   stunTimeOnHit: 0.25
+  grapple:
+    m_Name: Grapple
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 9faf5ec5-3af7-4345-b4f0-9c00e0bd7c6a
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
   grapplingGun: {fileID: 1339874834858601722}
   animatior: {fileID: 58305179352953545}
   coyoteTime: 0.2
@@ -630,7 +641,12 @@ MonoBehaviour:
     m_Bits: 64
   mainCamera: {fileID: 0}
   kickBufferCounter: 0
+  currentSpeed: 0
   turnSpeed: 5
+  baseZoom: 5
+  zoomPerLevel: 1.5
+  zoomSpeed: 3
+  isGrappling: 0
 --- !u!58 &6884135642601766048
 CircleCollider2D:
   m_ObjectHideFlags: 0

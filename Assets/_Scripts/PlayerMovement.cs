@@ -201,6 +201,20 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
+    public void Slow()
+    {
+        //currentSpeed *= boostAmount;
+        //rb.linearVelocity *= boostAmount;
+        //rb.angularVelocity *= boostAmount;
+
+        if (currentMaxSpeed > 0)
+        {
+            currentMaxSpeed--;
+            currentSpeed = maxSpeeds[currentMaxSpeed];
+            maxSpeedTimer = 0f;
+        }
+    }
+
     private void WallKick(Vector2 wallNormal)
     {
         Vector2 facingDirection = transform.right;

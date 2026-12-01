@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Rendering;
 
 public class PaintManager : MonoBehaviour
@@ -16,10 +17,13 @@ public class PaintManager : MonoBehaviour
 	public Material canvasMaterial;
 	public Material paintMaterial;
 	[SerializeField] private string renderTextureMaterial;
+	[SerializeField] private float requiredPaintPercentage;
 	private int i;
 	private float playerSpeed;
+	private bool roomCleared;
 	[SerializeField] private Texture2D splatterOne, splatterTwo, splatterThree, splatterFour, splatterFive;
 	[SerializeField] PaintTracker paintTracker;
+	public UnityEvent abovePaintPercentage;
 
 	void Start()
 	{
@@ -104,7 +108,12 @@ public class PaintManager : MonoBehaviour
 		Graphics.DrawTexture (new Rect (-quadWidth / 2f, -quadHeight / 2f, quadWidth, quadHeight), stampTexture);
 		GL.PopMatrix ();								//Restores both projection and modelview matrices off the top of the matrix stack.
 		RenderTexture.active = null;                    //De-activate my RenderTexture.
-		int paintCount = paintTracker.CountGreenPixels(rt);
+		float paintCount = paintTracker.CountGreenPixels(rt);
 		Debug.Log("Total paint: " + paintCount);
+		if (((paintCount / 100f) >= requiredPaintPercentage) && !roomCleared)
+		{
+			roomCleared = true;
+			abovePaintPercentage.Invoke();
+		}
 	}
 }

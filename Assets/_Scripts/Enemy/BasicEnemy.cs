@@ -151,4 +151,9 @@ public class BasicEnemy : MonoBehaviour
             rb.angularVelocity = 0f;
         }
     }
+
+    void Attack()
+    {
+
+    }
 }

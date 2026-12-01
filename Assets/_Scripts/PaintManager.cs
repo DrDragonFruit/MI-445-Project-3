@@ -1,25 +1,38 @@
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 public class PaintManager : MonoBehaviour
 {
-	public Transform playerPos;
-    public Texture2D texture;        //Starting image.
+	[SerializeField] private PlayerMovement playerMovement;
+	[SerializeField] private Transform playerPos;
+	[SerializeField] private Rigidbody2D rb;
+    [SerializeField] Texture2D texture;        //Starting image.
 	private RenderTexture rt;                //RenderTexture to use as buffer.
-	private List<Texture2D> splatlist = new List<Texture2D>();
-	private Texture2D lastSplat, stampTexture;
-	private MeshRenderer meshRenderer;
+	[SerializeField] private List<Texture2D> splatlist = new List<Texture2D>();
+	[SerializeField] private Texture2D lastSplat, stampTexture;
+	[SerializeField] private MeshRenderer meshRenderer;
+	public Material canvasMaterial;
+	public Material paintMaterial;
+	[SerializeField] private string renderTextureMaterial;
 	private int i;
+	private float playerSpeed;
 	[SerializeField] private Texture2D splatterOne, splatterTwo, splatterThree, splatterFour, splatterFive;
+	[SerializeField] PaintTracker paintTracker;
 
 	void Start()
 	{
 		meshRenderer = GetComponent<MeshRenderer>();
 		rt = new RenderTexture (1024, 1024, 32);  
 		rt.Create();         //Create RenderTexture 512x512 pixels in size.
-		GetComponent<MeshRenderer>().material.SetTexture ("_BaseMap", rt);   //Assign my RenderTexure to be the main texture of my object.
+		meshRenderer.sharedMaterials = new Material[]
+		{
+			paintMaterial,
+		};
+		meshRenderer.materials[0].SetTexture(renderTextureMaterial, rt);   //Assign my RenderTexure to be the main texture of my object.
 		Graphics.Blit (texture, rt);                     //Blit my starting texture to my RenderTexture.
+		
 		splatlist.Add(splatterOne);
 		splatlist.Add(splatterTwo);
 		splatlist.Add(splatterThree);
@@ -44,8 +57,22 @@ public class PaintManager : MonoBehaviour
 
     void LateUpdate()
     {
-        CreateSplatter();
-    }
+		if (rb.linearVelocity.magnitude > 0.05f || playerMovement.IsGrappleHeld())
+		{
+			{
+				if (playerMovement.IsGrappleHeld())
+				{
+					playerSpeed = playerMovement.currentSpeed;
+					
+				}
+				else
+				{
+					playerSpeed = rb.linearVelocity.magnitude;
+				}
+			}
+			CreateSplatter();
+    	}
+	}
 
     public void CreateSplatter()
 	{
@@ -60,10 +87,10 @@ public class PaintManager : MonoBehaviour
 		float quadPosX = quadX * rt.width;
 		float quadPosY = (1f - quadY) * rt.height; 
 
-		stampTexture = splatterOne;
+		stampTexture = randomSplatter();
 
-		float quadWidth = stampTexture.width / mapBounds.size.x;
-		float quadHeight = stampTexture.height / mapBounds.size.y;
+		float quadWidth = (stampTexture.width * playerSpeed/2) / mapBounds.size.x;
+		float quadHeight = (stampTexture.height * playerSpeed/2) / mapBounds.size.y;
 
 		float rotationAngle = Random.Range(0f, 360f);
 
@@ -77,5 +104,7 @@ public class PaintManager : MonoBehaviour
 		Graphics.DrawTexture (new Rect (-quadWidth / 2f, -quadHeight / 2f, quadWidth, quadHeight), stampTexture);
 		GL.PopMatrix ();								//Restores both projection and modelview matrices off the top of the matrix stack.
 		RenderTexture.active = null;                    //De-activate my RenderTexture.
+		int paintCount = paintTracker.CountGreenPixels(rt);
+		Debug.Log("Total paint: " + paintCount);
 	}
 }

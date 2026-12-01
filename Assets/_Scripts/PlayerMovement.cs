@@ -23,7 +23,7 @@ public class PlayerMovement : MonoBehaviour
 
     public PlayerInputActions playerControls;
     private InputAction move;
-    private InputAction grapple;
+    public InputAction grapple;
     private InputAction kick;
     private InputAction hone;
 
@@ -39,7 +39,7 @@ public class PlayerMovement : MonoBehaviour
     public float kickBufferCounter;
 
     private float horizontalInput;
-    private float currentSpeed;
+    public float currentSpeed;
 
     [SerializeField] private float turnSpeed = 5f;
     private float targetAngle;
@@ -53,6 +53,8 @@ public class PlayerMovement : MonoBehaviour
     public float CurrentSpeed => currentSpeed;
 
     private float curElapsedTimeStunned = 0.0f;
+
+    public bool isGrappling;
 
     private void Awake()
     {

@@ -1,4 +1,6 @@
 
+using NUnit.Framework;
+using System.Collections.Generic;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -9,9 +11,12 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
 
     [Header("Movement Properties")]
-    [SerializeField] private float maxSpeed = 10f;
     [SerializeField] private float movementSpeed = 5f;
     [SerializeField] private float deceleration = 7f;
+    [SerializeField] private float timeAtMaxSpeed = 2f;
+    private float maxSpeedTimer = 0f;
+    [SerializeField] private List<float> maxSpeeds = new List<float>();
+    private int currentMaxSpeed = 0;
     [SerializeField] private GameObject paintSplatter;
     [Tooltip("How long the player is stunned when taking damage/being hit by an enemy")]
     [SerializeField] private float stunTimeOnHit = 0.25f;
@@ -39,6 +44,11 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float turnSpeed = 5f;
     private float targetAngle;
     private bool isTurning;
+
+    [Header("Camera Zoom")]
+    [SerializeField] private float baseZoom = 5f;
+    [SerializeField] private float zoomPerLevel = 1.5f;
+    [SerializeField] private float zoomSpeed = 3f;
 
     public float CurrentSpeed => currentSpeed;
 
@@ -107,6 +117,8 @@ public class PlayerMovement : MonoBehaviour
         {
             curElapsedTimeStunned += Time.deltaTime;
         }
+
+        UpdateCameraZoom();
     }
 
     private void FixedUpdate()
@@ -116,11 +128,27 @@ public class PlayerMovement : MonoBehaviour
         if (curElapsedTimeStunned >= stunTimeOnHit)
         {
             float acceleration = horizontalInput != 0 ? movementSpeed : deceleration;
-            float targetSpeed = horizontalInput * maxSpeed;
+            float targetSpeed = horizontalInput * maxSpeeds[currentMaxSpeed];
 
             currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.fixedDeltaTime);
 
             animatior.SetFloat("Speed", currentSpeed);
+
+            if (currentSpeed == maxSpeeds[currentMaxSpeed])
+            {
+                maxSpeedTimer += Time.fixedDeltaTime;
+
+                if (maxSpeedTimer >= timeAtMaxSpeed && maxSpeeds.Capacity != currentMaxSpeed + 1)
+                {
+                    currentMaxSpeed++;
+                    maxSpeedTimer = 0f;
+                }
+            }
+            else
+                maxSpeedTimer = 0f;
+
+            if (currentMaxSpeed > 0 && currentSpeed < maxSpeeds[currentMaxSpeed - 1])
+                currentMaxSpeed--;
 
             if (grapplingGun != null && grapplingGun.IsOrbiting)
             {
@@ -241,5 +269,12 @@ public class PlayerMovement : MonoBehaviour
 
         targetAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         isTurning = true;
+    }
+
+    private void UpdateCameraZoom()
+    {
+        float targetZoom = baseZoom + currentMaxSpeed * zoomPerLevel;
+
+        mainCamera.orthographicSize = Mathf.Lerp(mainCamera.orthographicSize, targetZoom, zoomSpeed * Time.deltaTime);
     }
 }

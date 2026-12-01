@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: 623189701}
   - component: {fileID: 623189700}
   m_Layer: 6
-  m_Name: Quad
+  m_Name: PaintCanvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -211,13 +211,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1d895d81f8e662a43b6b0d94a2d309f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PaintManager
+  playerMovement: {fileID: 1120529986}
   playerPos: {fileID: 1120529989}
+  rb: {fileID: 1120529987}
   texture: {fileID: 2800000, guid: 34aef9ed49a92aa4eb6d919835495b0f, type: 3}
+  splatlist: []
+  lastSplat: {fileID: 0}
+  stampTexture: {fileID: 0}
+  meshRenderer: {fileID: 623189701}
+  canvasMaterial: {fileID: 2100000, guid: 19f8ae4b8af120e41900362e7206ebef, type: 2}
+  paintMaterial: {fileID: 2100000, guid: 19f8ae4b8af120e41900362e7206ebef, type: 2}
+  renderTextureMaterial: _RenderTexture
   splatterOne: {fileID: 2800000, guid: 25cbaa1fcf8736145b514fe340323a66, type: 3}
-  splatterTwo: {fileID: 2800000, guid: f3dc62d24095a0e4d9fc9de3732c4f29, type: 3}
-  splatterThree: {fileID: 2800000, guid: 78a2b8b98907e1949bb5245ac2087f9c, type: 3}
-  splatterFour: {fileID: 2800000, guid: b09aaafba3345b64591e4fed43b27ff4, type: 3}
-  splatterFive: {fileID: 2800000, guid: 1e8c278145984a94980fa75b20658d95, type: 3}
+  splatterTwo: {fileID: 2800000, guid: 58d3dc4b40d5d314a91a43d7a56cbeeb, type: 3}
+  splatterThree: {fileID: 2800000, guid: e4f22310e59e4ec419f60333c0ffe9ee, type: 3}
+  splatterFour: {fileID: 2800000, guid: 0425aa05fa9a8964f86bb4c69416ed59, type: 3}
+  splatterFive: {fileID: 2800000, guid: 64eb35870981d964cbe38af65775cfef, type: 3}
+  paintTracker: {fileID: 1718044694}
 --- !u!23 &623189701
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -242,8 +252,7 @@ MeshRenderer:
   m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 5fd12a20cec5cb748b75647aa2bd518f, type: 2}
+  m_Materials: []
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -487,11 +496,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e89f757cf7696d489118a5eef5436ea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  maxSpeed: 20
   movementSpeed: 5
   deceleration: 3
+  timeAtMaxSpeed: 2
+  maxSpeeds:
+  - 5
+  - 10
+  - 15
+  - 20
   paintSplatter: {fileID: 0}
   stunTimeOnHit: 0.25
+  grapple:
+    m_Name: Grapple
+    m_Type: 0
+    m_ExpectedControlType: 
+    m_Id: 18dcb93a-6e6c-4387-8376-e09e7e4fdce2
+    m_Processors: 
+    m_Interactions: 
+    m_SingletonActionBindings: []
+    m_Flags: 0
+    m_Priority: 0
   grapplingGun: {fileID: 1970046358}
   animatior: {fileID: 836716362}
   coyoteTime: 0.2
@@ -501,7 +525,12 @@ MonoBehaviour:
     m_Bits: 64
   mainCamera: {fileID: 0}
   kickBufferCounter: 0
+  currentSpeed: 0
   turnSpeed: 5
+  baseZoom: 5
+  zoomPerLevel: 1.5
+  zoomSpeed: 3
+  isGrappling: 0
 --- !u!50 &1120529987
 Rigidbody2D:
   serializedVersion: 5
@@ -953,6 +982,52 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!1 &1718044693
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1718044695}
+  - component: {fileID: 1718044694}
+  m_Layer: 0
+  m_Name: PaintTracker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1718044694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718044693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af72442d6424b0146af5f467f83406bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PaintTracker
+  maskColor: {r: 0, g: 0.9960785, b: 0, a: 0}
+  tolerance: 0.1
+--- !u!4 &1718044695
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718044693}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -3.13331, y: 2.04967, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1745006720
 GameObject:
   m_ObjectHideFlags: 0
@@ -76886,3 +76961,4 @@ SceneRoots:
   - {fileID: 623189703}
   - {fileID: 1120529989}
   - {fileID: 1879816212}
+  - {fileID: 1718044695}

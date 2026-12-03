@@ -5,15 +5,15 @@ using UnityEngine.UI;
 public class StyleMeterHandler : MonoBehaviour
 {
     //visual stuff (first time commenting my code #theycallme John Coder)
-    [SerializeField] private Sprite Dithered, Clipped, Brushed, Artful, Painterly, WetMario;
+    [SerializeField] private Sprite Generated, Dithered, Crunched, Brushed, Artistic, Stylized, Picteresque;
     [SerializeField] private Image StyleBar;
-    [SerializeField] private float ditheredMinRange, clippedMinRange, brushedMinRange, artfulMinRange, painterlyMinRange, wetmarioMinRange;
+    [SerializeField] private float generatedMinRange, ditheredMinRange, crunchedMinRange, brushedMinRange, artisticMinRange, stylizedMinRange, picteresqueMinRange;
     [SerializeField] private float MaxStyle;
     private Image StyleMeterText;
 
     //numbers and math and timers and score calc stuff
     private float score;
-    private float scoreGain = .1f;
+    private float scoreGain = 1f;
 
 
     void Start()
@@ -25,7 +25,7 @@ public class StyleMeterHandler : MonoBehaviour
     void Update()
     {
         score += scoreGain * Time.deltaTime;
-        //Debug.Log(score);
+        Debug.Log(score);
         score = Mathf.Clamp(score, 0f, MaxStyle);
         //StyleBar.fillAmount = score;
         UpdateStyleMeter();
@@ -33,29 +33,33 @@ public class StyleMeterHandler : MonoBehaviour
 
     private void UpdateStyleMeter()
     {
-        if (score >= ditheredMinRange && score < clippedMinRange)
+        if (score >= generatedMinRange && score < ditheredMinRange)
+        {
+            StyleMeterText.sprite = Generated;
+        }
+        else if (score >= ditheredMinRange && score < crunchedMinRange)
         {
             StyleMeterText.sprite = Dithered;
         }
-        else if (score >= clippedMinRange && score < brushedMinRange)
+        else if (score >= crunchedMinRange && score < brushedMinRange)
         {
-            StyleMeterText.sprite = Clipped;
+            StyleMeterText.sprite = Crunched;
         }
-        else if (score >= brushedMinRange && score < artfulMinRange)
+        else if (score >= brushedMinRange && score < artisticMinRange)
         {
             StyleMeterText.sprite = Brushed;
         }
-        else if (score >= artfulMinRange && score < painterlyMinRange)
+        else if (score >= artisticMinRange && score < stylizedMinRange)
         {
-            StyleMeterText.sprite = Artful;
+            StyleMeterText.sprite = Artistic;
         }
-        else if (score >= painterlyMinRange && score < wetmarioMinRange)
+        else if (score >= stylizedMinRange && score < picteresqueMinRange)
         {
-            StyleMeterText.sprite = Painterly;
+            StyleMeterText.sprite = Stylized;
         }
-        else if (score >= wetmarioMinRange)
+        else if (score >= picteresqueMinRange)
         {
-            StyleMeterText.sprite = WetMario;
+            StyleMeterText.sprite = Picteresque;
         }
     }
 }

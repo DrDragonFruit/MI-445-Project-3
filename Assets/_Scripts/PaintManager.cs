@@ -92,10 +92,16 @@ public class PaintManager : MonoBehaviour
 		float quadPosY = (1f - quadY) * rt.height; 
 
 		stampTexture = randomSplatter();
-
+		
 		float quadWidth = (stampTexture.width * playerSpeed/2) / mapBounds.size.x;
 		float quadHeight = (stampTexture.height * playerSpeed/2) / mapBounds.size.y;
-
+		/*
+		if (roomCleared) //evil paint splash mechanic where the whole room gets flooded once you hit a certain percentage, it felt jank tho so its commented out
+		{
+			quadWidth *= 200;
+			quadHeight *= 200;
+		}
+		*/
 		float rotationAngle = Random.Range(0f, 360f);
 
 
@@ -104,7 +110,6 @@ public class PaintManager : MonoBehaviour
 		GL.LoadPixelMatrix (0, 1024, 1024, 0);			//Setup a matrix for pixel-correct rendering.
 		Matrix4x4 rotationMatrix = Matrix4x4.TRS(new Vector3(quadPosX, quadPosY, 0f), Quaternion.Euler(0f, 0f, rotationAngle), Vector3.one);
 		GL.MultMatrix(rotationMatrix);
-		
 		Graphics.DrawTexture (new Rect (-quadWidth / 2f, -quadHeight / 2f, quadWidth, quadHeight), stampTexture);
 		GL.PopMatrix ();								//Restores both projection and modelview matrices off the top of the matrix stack.
 		RenderTexture.active = null;                    //De-activate my RenderTexture.

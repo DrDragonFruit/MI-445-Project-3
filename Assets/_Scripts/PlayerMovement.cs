@@ -136,15 +136,17 @@ public class PlayerMovement : MonoBehaviour
 
             animatior.SetFloat("Speed", currentSpeed);
 
+            Debug.Log(currentMaxSpeed);
             if (currentSpeed == maxSpeeds[currentMaxSpeed])
             {
                 maxSpeedTimer += Time.fixedDeltaTime;
 
-                if (maxSpeedTimer >= timeAtMaxSpeed && maxSpeeds.Capacity != currentMaxSpeed + 1)
+                if (maxSpeedTimer >= timeAtMaxSpeed && currentMaxSpeed < maxSpeeds.Capacity - 2)
                 {
                     currentMaxSpeed++;
                     maxSpeedTimer = 0f;
                 }
+                
             }
             else
                 maxSpeedTimer = 0f;
@@ -185,11 +187,32 @@ public class PlayerMovement : MonoBehaviour
         rb.angularVelocity = 0f;
     }
 
-    public void Boost(float boostAmount)
+    public void Boost()
     {
-        currentSpeed *= boostAmount;
-        rb.linearVelocity *= boostAmount;
-        rb.angularVelocity *= boostAmount;
+        //currentSpeed *= boostAmount;
+        //rb.linearVelocity *= boostAmount;
+        //rb.angularVelocity *= boostAmount;
+
+        if (currentMaxSpeed < maxSpeeds.Capacity - 1)
+        {
+            currentMaxSpeed++;
+            currentSpeed = maxSpeeds[currentMaxSpeed];
+            maxSpeedTimer = 0f;
+        }
+    }
+
+    public void Slow()
+    {
+        //currentSpeed *= boostAmount;
+        //rb.linearVelocity *= boostAmount;
+        //rb.angularVelocity *= boostAmount;
+
+        if (currentMaxSpeed > 0)
+        {
+            currentMaxSpeed--;
+            currentSpeed = maxSpeeds[currentMaxSpeed];
+            maxSpeedTimer = 0f;
+        }
     }
 
     private void WallKick(Vector2 wallNormal)

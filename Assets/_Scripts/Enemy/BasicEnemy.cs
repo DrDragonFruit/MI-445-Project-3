@@ -143,7 +143,10 @@ public class BasicEnemy : MonoBehaviour
         if ((collision.gameObject == player && GetComponent<GrappleableEnemy>().CanGrapple) || (collision.gameObject.GetComponent<BasicEnemy>() != null && GetComponent<GrappleableEnemy>().isThrown))
         {
             if (collision.gameObject.GetComponent<BasicEnemy>() != null)
+            {
                 Destroy(collision.gameObject);
+                return;
+            }
 
             // Stun the player for being hit and damage the enemy
             player.GetComponent<PlayerMovement>().HitByEnemy();

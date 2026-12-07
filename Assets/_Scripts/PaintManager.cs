@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using Unity.Collections;
 using UnityEngine.Rendering;
+using System.Runtime.CompilerServices;
 
 public class PaintManager : MonoBehaviour
 {
@@ -11,16 +13,20 @@ public class PaintManager : MonoBehaviour
 	[SerializeField] private Rigidbody2D rb;
     [SerializeField] Texture2D texture;        //Starting image.
 	private RenderTexture rt;                //RenderTexture to use as buffer.
+	private Texture2D readbackTexture;
 	[SerializeField] private List<Texture2D> splatlist = new List<Texture2D>();
 	[SerializeField] private Texture2D lastSplat, stampTexture;
 	[SerializeField] private MeshRenderer meshRenderer;
 	public Material canvasMaterial;
 	public Material paintMaterial;
 	[SerializeField] private string renderTextureMaterial;
+	[Range(0f, 1f)]
 	[SerializeField] private float requiredPaintPercentage;
 	private int i;
 	private float playerSpeed;
+	private float paintCount;
 	private bool roomCleared;
+	private bool hasRun;
 	[SerializeField] private Texture2D splatterOne, splatterTwo, splatterThree, splatterFour, splatterFive;
 	[SerializeField] PaintTracker paintTracker;
 	public UnityEvent abovePaintPercentage;
@@ -78,6 +84,29 @@ public class PaintManager : MonoBehaviour
     	}
 	}
 
+	public float returnPixelCount()
+	{
+		if (readbackTexture == null || readbackTexture.width != rt.width || readbackTexture.height != rt.height)
+        {
+            if (readbackTexture != null) Destroy(readbackTexture);
+            bool isLinear = QualitySettings.activeColorSpace == ColorSpace.Linear;
+            readbackTexture = new Texture2D(rt.width, rt.height, TextureFormat.RGBA32, false, isLinear);
+        }
+        RenderTexture.active = rt;
+        readbackTexture.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0, false);
+        readbackTexture.Apply(false);
+        RenderTexture.active = null;
+
+        NativeArray<Color32> pixels = readbackTexture.GetRawTextureData<Color32>();
+		float amountOfPixels = (float)pixels.Length * requiredPaintPercentage;
+		return amountOfPixels;
+	}
+
+	public bool returnRoomCleared()
+	{
+		return roomCleared;
+	}
+
     public void CreateSplatter()
 	{
 		Bounds mapBounds = meshRenderer.bounds;
@@ -95,13 +124,14 @@ public class PaintManager : MonoBehaviour
 		
 		float quadWidth = (stampTexture.width * playerSpeed/2) / mapBounds.size.x;
 		float quadHeight = (stampTexture.height * playerSpeed/2) / mapBounds.size.y;
-		/*
-		if (roomCleared) //evil paint splash mechanic where the whole room gets flooded once you hit a certain percentage, it felt jank tho so its commented out
+		
+		/* if (roomCleared) //evil paint splash mechanic where the whole room gets flooded once you hit a certain percentage, it felt jank tho so its commented out
 		{
 			quadWidth *= 200;
 			quadHeight *= 200;
 		}
 		*/
+		
 		float rotationAngle = Random.Range(0f, 360f);
 
 
@@ -113,11 +143,16 @@ public class PaintManager : MonoBehaviour
 		Graphics.DrawTexture (new Rect (-quadWidth / 2f, -quadHeight / 2f, quadWidth, quadHeight), stampTexture);
 		GL.PopMatrix ();								//Restores both projection and modelview matrices off the top of the matrix stack.
 		RenderTexture.active = null;                    //De-activate my RenderTexture.
-		float paintCount = paintTracker.CountGreenPixels(rt);
-		Debug.Log("Total paint: " + paintCount);
+		if (!hasRun)
+		{
+			paintCount = paintTracker.CountGreenPixels(rt);
+			
+		}
 		if (((paintCount / 100f) >= requiredPaintPercentage) && !roomCleared)
 		{
+			hasRun = true;
 			roomCleared = true;
+			paintCount = paintTracker.CountGreenPixels(rt);
 			abovePaintPercentage.Invoke();
 		}
 	}

@@ -1,12 +1,62 @@
 using UnityEngine;
 using Unity.Collections;
+using System.Collections.Generic;
 
 public class PaintTracker : MonoBehaviour
 {
     [SerializeField] private Color maskColor;
+    [SerializeField] private List<GameObject> paintCanvasses = new List<GameObject>();
     [Range(0f, 1f)]
     public float tolerance = 0.1f;
     private Texture2D readbackTexture;
+    private float totalPixels;
+    private float totalPaintedPixels;
+    private float mapWidePaintedPixels;
+    private bool hasRun;
+    private PaintManager paintManager;
+    private GameObject currentCanvas;
+    private int c;
+
+    void Start()
+    {
+        if (paintCanvasses != null)
+        {
+            for (int i = 0; i < paintCanvasses.Count; i++)
+            {
+                totalPixels += paintCanvasses[i].GetComponent<PaintManager>().returnPixelCount();
+            }
+            currentCanvas = paintCanvasses[0];
+            Debug.Log(totalPixels);
+        }
+    }
+
+    public float accessTotalPixels()
+    {
+        return totalPixels;
+    }
+
+    public float accessTotalPaintedPixels()
+    {
+        return totalPaintedPixels;
+    }
+
+    public float accessMapWidePaintedPixels()
+    {
+        return mapWidePaintedPixels + totalPaintedPixels;
+    }
+
+    public void updateCanvas()
+    {
+        c += 1;
+        if (c < paintCanvasses.Count)
+        {
+                currentCanvas = paintCanvasses[c];
+        }
+        else
+        {
+            currentCanvas = paintCanvasses[(c-1)];
+        }
+    }
 
 
     public float CountGreenPixels(RenderTexture rt)
@@ -48,6 +98,25 @@ public class PaintTracker : MonoBehaviour
                 matchCount++;
             }
         } 
+        if (currentCanvas.GetComponent<PaintManager>().returnRoomCleared() == false)
+        {
+            hasRun = false;
+        }
+        else if (currentCanvas.GetComponent<PaintManager>().returnRoomCleared() && !hasRun)
+        {
+            updateCanvas();
+            hasRun = true;
+            totalPaintedPixels += (matchCount - totalPaintedPixels);
+            mapWidePaintedPixels += totalPaintedPixels - mapWidePaintedPixels;
+            
+        }
+        if (!hasRun)
+        {
+            totalPaintedPixels += (matchCount - totalPaintedPixels);
+            mapWidePaintedPixels += totalPaintedPixels - mapWidePaintedPixels;
+            Debug.Log(mapWidePaintedPixels);
+        }
+
         float percentage = (matchCount / (float)pixels.Length) * 100f;
         return percentage;
     }

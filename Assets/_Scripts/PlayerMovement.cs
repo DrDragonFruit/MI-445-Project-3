@@ -139,7 +139,6 @@ public class PlayerMovement : MonoBehaviour
 
             animatior.SetFloat("Speed", currentSpeed);
 
-            Debug.Log(currentMaxSpeed);
             if (currentSpeed == maxSpeeds[currentMaxSpeed])
             {
                 maxSpeedTimer += Time.fixedDeltaTime;

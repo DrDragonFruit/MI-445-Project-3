@@ -118516,6 +118516,7 @@ Transform:
   - {fileID: 1745006721}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+<<<<<<< HEAD
 --- !u!1 &2125186033
 GameObject:
   m_ObjectHideFlags: 0
@@ -118795,6 +118796,8 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
+=======
+>>>>>>> parent of 1fa0c26 (Camera Shenanigans)
 --- !u!1001 &6628344391346064535
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -118876,8 +118879,11 @@ SceneRoots:
   - {fileID: 1083497531}
   - {fileID: 1970318799}
   - {fileID: 6628344391346064535}
+<<<<<<< HEAD
   - {fileID: 888958421748089410}
   - {fileID: 2125186036}
   - {fileID: 1555481804}
   - {fileID: 1838077620}
   - {fileID: 2141415369}
+=======
+>>>>>>> parent of 1fa0c26 (Camera Shenanigans)

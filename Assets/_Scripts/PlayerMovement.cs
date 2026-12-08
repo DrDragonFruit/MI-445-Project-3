@@ -1,11 +1,10 @@
+
 using NUnit.Framework;
 using System.Collections.Generic;
-using Unity.Cinemachine;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using static UnityEngine.LowLevelPhysics2D.PhysicsShape;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -37,11 +36,8 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float kickRange = 3f;
     [SerializeField] private LayerMask wallLayer;
     [SerializeField] private Camera mainCamera;
-    [SerializeField] private float wallKickGraceTime = 0.3f;
-    private float wallKickGraceTimer = 0f;
     public float kickBufferCounter;
 
-    [Header("Speed")]
     private float horizontalInput;
     public float currentSpeed;
 
@@ -49,12 +45,7 @@ public class PlayerMovement : MonoBehaviour
     private float targetAngle;
     private bool isTurning;
 
-    [Header("Camera")]
-    [SerializeField] private CinemachineCamera cinemachineCamera;
-    [SerializeField] private CinemachineImpulseSource impulseSource;
-    [SerializeField] private CinemachineBasicMultiChannelPerlin cameraNoise;
-    [SerializeField] private float rumblePerLevel = 0.1f;
-    [SerializeField] private float rumbleSmoothSpeed = 5f;
+    [Header("Camera Zoom")]
     [SerializeField] private float baseZoom = 5f;
     [SerializeField] private float zoomPerLevel = 1.5f;
     [SerializeField] private float zoomSpeed = 3f;
@@ -133,30 +124,11 @@ public class PlayerMovement : MonoBehaviour
         }
 
         UpdateCameraZoom();
-        UpdateCameraRumble();
     }
 
     private void FixedUpdate()
     {
         kickBufferCounter = Mathf.Max(0f, kickBufferCounter - Time.fixedDeltaTime);
-
-        if (wallKickGraceTimer > 0f)
-        {
-            wallKickGraceTimer -= Time.fixedDeltaTime;
-
-            if (wallKickGraceTimer <= 0f)
-            {
-                wallKickGraceTimer = 0f;
-                if (currentSpeed > 2f)
-                    TriggerCameraShake(currentSpeed / 15f);
-                StopMovement();
-            }
-            else
-            {
-                rb.linearVelocity = Vector2.zero;
-                return;
-            }
-        }
 
         if (curElapsedTimeStunned >= stunTimeOnHit)
         {
@@ -176,7 +148,7 @@ public class PlayerMovement : MonoBehaviour
                     currentMaxSpeed++;
                     maxSpeedTimer = 0f;
                 }
-
+                
             }
             else
                 maxSpeedTimer = 0f;
@@ -213,9 +185,6 @@ public class PlayerMovement : MonoBehaviour
     public void StopMovement()
     {
         currentSpeed = 0f;
-        currentMaxSpeed = 0;
-        maxSpeedTimer = 0f;
-
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
     }
@@ -286,18 +255,7 @@ public class PlayerMovement : MonoBehaviour
         if (kickBufferCounter > 0f)
             return;
 
-        foreach (ContactPoint2D contact in collision.contacts)
-        {
-            if (Vector2.Dot(transform.right, contact.normal) < -0.5f)
-            {
-                if (wallKickGraceTimer <= 0f && currentSpeed > 0f)
-                {
-                    wallKickGraceTimer = wallKickGraceTime;
-                }
-
-                return;
-            }
-        }
+        //StopMovement();
     }
 
     private void TryWallKick()
@@ -311,8 +269,6 @@ public class PlayerMovement : MonoBehaviour
 
         if (hit.collider == null)
             return;
-
-        wallKickGraceTimer = 0f;
 
         animatior.SetTrigger("Kicked");
 
@@ -346,17 +302,6 @@ public class PlayerMovement : MonoBehaviour
     {
         float targetZoom = baseZoom + currentMaxSpeed * zoomPerLevel;
 
-        cinemachineCamera.Lens.OrthographicSize = Mathf.Lerp(cinemachineCamera.Lens.OrthographicSize, targetZoom, zoomSpeed * Time.deltaTime);
-    }
-
-    public void TriggerCameraShake(float intensity)
-    {
-        impulseSource.GenerateImpulse(intensity);
-    }
-
-    private void UpdateCameraRumble()
-    {
-        float targetRumble = currentMaxSpeed * rumblePerLevel;
-        cameraNoise.AmplitudeGain = Mathf.Lerp(cameraNoise.AmplitudeGain, targetRumble, rumbleSmoothSpeed * Time.deltaTime);
+        mainCamera.orthographicSize = Mathf.Lerp(mainCamera.orthographicSize, targetZoom, zoomSpeed * Time.deltaTime);
     }
 }

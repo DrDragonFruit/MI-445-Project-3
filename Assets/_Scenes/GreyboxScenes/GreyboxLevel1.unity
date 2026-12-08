@@ -2342,7 +2342,7 @@ MonoBehaviour:
   mainCamera: {fileID: 0}
   kickBufferCounter: 0
   currentSpeed: 0
-  turnSpeed: 5
+  turnSpeed: 20
   baseZoom: 5
   zoomPerLevel: 1.5
   zoomSpeed: 3
@@ -118064,7 +118064,7 @@ Tilemap:
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Origin: {x: -151, y: -27, z: 0}
-  m_Size: {x: 191, y: 246, z: 1}
+  m_Size: {x: 232, y: 246, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -118411,7 +118411,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1930075545
 Transform:
   m_ObjectHideFlags: 0

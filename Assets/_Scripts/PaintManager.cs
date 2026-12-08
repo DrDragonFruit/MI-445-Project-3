@@ -84,6 +84,14 @@ public class PaintManager : MonoBehaviour
     	}
 	}
 
+	private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+		{
+			paintTracker.resetTotalPainted();
+		}
+    }
+
 	public float returnPixelCount()
 	{
 		if (readbackTexture == null || readbackTexture.width != rt.width || readbackTexture.height != rt.height)

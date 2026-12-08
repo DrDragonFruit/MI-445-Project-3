@@ -12,6 +12,7 @@ public class PaintTracker : MonoBehaviour
     private float totalPixels;
     private float totalPaintedPixels;
     private float mapWidePaintedPixels;
+    private float previousPaintedPixels;
     private bool hasRun;
     private PaintManager paintManager;
     private GameObject currentCanvas;
@@ -26,7 +27,6 @@ public class PaintTracker : MonoBehaviour
                 totalPixels += paintCanvasses[i].GetComponent<PaintManager>().returnPixelCount();
             }
             currentCanvas = paintCanvasses[0];
-            Debug.Log(totalPixels);
         }
     }
 
@@ -42,7 +42,7 @@ public class PaintTracker : MonoBehaviour
 
     public float accessMapWidePaintedPixels()
     {
-        return mapWidePaintedPixels + totalPaintedPixels;
+        return mapWidePaintedPixels;
     }
 
     public void updateCanvas()
@@ -56,6 +56,12 @@ public class PaintTracker : MonoBehaviour
         {
             currentCanvas = paintCanvasses[(c-1)];
         }
+    }
+
+    public void resetTotalPainted()
+    {
+        totalPaintedPixels = 0;
+        previousPaintedPixels = 0f;
     }
 
 
@@ -106,16 +112,16 @@ public class PaintTracker : MonoBehaviour
         {
             updateCanvas();
             hasRun = true;
-            totalPaintedPixels += (matchCount - totalPaintedPixels);
-            mapWidePaintedPixels += totalPaintedPixels - mapWidePaintedPixels;
-            
         }
-        if (!hasRun)
+
+        totalPaintedPixels = matchCount;
+        float delta = totalPaintedPixels - previousPaintedPixels;
+        if (delta > 0f)
         {
-            totalPaintedPixels += (matchCount - totalPaintedPixels);
-            mapWidePaintedPixels += totalPaintedPixels - mapWidePaintedPixels;
-            Debug.Log(mapWidePaintedPixels);
+            mapWidePaintedPixels += delta;
         }
+        previousPaintedPixels = totalPaintedPixels;
+        Debug.Log($"Map Wide Painted Pixels: {mapWidePaintedPixels}");
 
         float percentage = (matchCount / (float)pixels.Length) * 100f;
         return percentage;

@@ -90,7 +90,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 0
@@ -120,6 +120,32 @@ TextureImporter:
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -310,8 +336,8 @@ TextureImporter:
       name: Environment_8
       rect:
         serializedVersion: 2
-        x: 3200
-        y: 3200
+        x: 0
+        y: 2800
         width: 400
         height: 400
       alignment: 0
@@ -332,7 +358,7 @@ TextureImporter:
       name: Environment_9
       rect:
         serializedVersion: 2
-        x: 0
+        x: 400
         y: 2800
         width: 400
         height: 400
@@ -354,7 +380,7 @@ TextureImporter:
       name: Environment_10
       rect:
         serializedVersion: 2
-        x: 400
+        x: 800
         y: 2800
         width: 400
         height: 400
@@ -376,7 +402,7 @@ TextureImporter:
       name: Environment_11
       rect:
         serializedVersion: 2
-        x: 800
+        x: 1200
         y: 2800
         width: 400
         height: 400
@@ -398,7 +424,7 @@ TextureImporter:
       name: Environment_12
       rect:
         serializedVersion: 2
-        x: 1200
+        x: 1600
         y: 2800
         width: 400
         height: 400
@@ -420,7 +446,7 @@ TextureImporter:
       name: Environment_13
       rect:
         serializedVersion: 2
-        x: 1600
+        x: 2000
         y: 2800
         width: 400
         height: 400
@@ -442,7 +468,7 @@ TextureImporter:
       name: Environment_14
       rect:
         serializedVersion: 2
-        x: 2000
+        x: 2400
         y: 2800
         width: 400
         height: 400
@@ -464,7 +490,7 @@ TextureImporter:
       name: Environment_15
       rect:
         serializedVersion: 2
-        x: 2400
+        x: 2800
         y: 2800
         width: 400
         height: 400
@@ -486,8 +512,8 @@ TextureImporter:
       name: Environment_16
       rect:
         serializedVersion: 2
-        x: 2800
-        y: 2800
+        x: 0
+        y: 2400
         width: 400
         height: 400
       alignment: 0
@@ -508,8 +534,8 @@ TextureImporter:
       name: Environment_17
       rect:
         serializedVersion: 2
-        x: 3200
-        y: 2800
+        x: 400
+        y: 2400
         width: 400
         height: 400
       alignment: 0
@@ -530,7 +556,7 @@ TextureImporter:
       name: Environment_18
       rect:
         serializedVersion: 2
-        x: 0
+        x: 800
         y: 2400
         width: 400
         height: 400
@@ -552,7 +578,7 @@ TextureImporter:
       name: Environment_19
       rect:
         serializedVersion: 2
-        x: 400
+        x: 1200
         y: 2400
         width: 400
         height: 400
@@ -574,7 +600,7 @@ TextureImporter:
       name: Environment_20
       rect:
         serializedVersion: 2
-        x: 800
+        x: 1600
         y: 2400
         width: 400
         height: 400
@@ -596,7 +622,7 @@ TextureImporter:
       name: Environment_21
       rect:
         serializedVersion: 2
-        x: 1200
+        x: 2000
         y: 2400
         width: 400
         height: 400
@@ -618,7 +644,7 @@ TextureImporter:
       name: Environment_22
       rect:
         serializedVersion: 2
-        x: 1600
+        x: 2400
         y: 2400
         width: 400
         height: 400
@@ -640,7 +666,7 @@ TextureImporter:
       name: Environment_23
       rect:
         serializedVersion: 2
-        x: 2000
+        x: 2800
         y: 2400
         width: 400
         height: 400
@@ -662,8 +688,8 @@ TextureImporter:
       name: Environment_24
       rect:
         serializedVersion: 2
-        x: 2400
-        y: 2400
+        x: 0
+        y: 2000
         width: 400
         height: 400
       alignment: 0
@@ -684,8 +710,8 @@ TextureImporter:
       name: Environment_25
       rect:
         serializedVersion: 2
-        x: 2800
-        y: 2400
+        x: 400
+        y: 2000
         width: 400
         height: 400
       alignment: 0
@@ -706,8 +732,8 @@ TextureImporter:
       name: Environment_26
       rect:
         serializedVersion: 2
-        x: 3200
-        y: 2400
+        x: 800
+        y: 2000
         width: 400
         height: 400
       alignment: 0
@@ -728,7 +754,7 @@ TextureImporter:
       name: Environment_27
       rect:
         serializedVersion: 2
-        x: 0
+        x: 1200
         y: 2000
         width: 400
         height: 400
@@ -750,7 +776,7 @@ TextureImporter:
       name: Environment_28
       rect:
         serializedVersion: 2
-        x: 400
+        x: 1600
         y: 2000
         width: 400
         height: 400
@@ -772,7 +798,7 @@ TextureImporter:
       name: Environment_29
       rect:
         serializedVersion: 2
-        x: 800
+        x: 2000
         y: 2000
         width: 400
         height: 400
@@ -794,7 +820,7 @@ TextureImporter:
       name: Environment_30
       rect:
         serializedVersion: 2
-        x: 1200
+        x: 2400
         y: 2000
         width: 400
         height: 400
@@ -816,7 +842,7 @@ TextureImporter:
       name: Environment_31
       rect:
         serializedVersion: 2
-        x: 1600
+        x: 2800
         y: 2000
         width: 400
         height: 400
@@ -838,8 +864,8 @@ TextureImporter:
       name: Environment_32
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 2000
+        x: 0
+        y: 1600
         width: 400
         height: 400
       alignment: 0
@@ -860,8 +886,8 @@ TextureImporter:
       name: Environment_33
       rect:
         serializedVersion: 2
-        x: 2400
-        y: 2000
+        x: 400
+        y: 1600
         width: 400
         height: 400
       alignment: 0
@@ -882,8 +908,8 @@ TextureImporter:
       name: Environment_34
       rect:
         serializedVersion: 2
-        x: 2800
-        y: 2000
+        x: 800
+        y: 1600
         width: 400
         height: 400
       alignment: 0
@@ -904,8 +930,8 @@ TextureImporter:
       name: Environment_35
       rect:
         serializedVersion: 2
-        x: 3200
-        y: 2000
+        x: 1200
+        y: 1600
         width: 400
         height: 400
       alignment: 0
@@ -926,7 +952,7 @@ TextureImporter:
       name: Environment_36
       rect:
         serializedVersion: 2
-        x: 0
+        x: 1600
         y: 1600
         width: 400
         height: 400
@@ -948,7 +974,7 @@ TextureImporter:
       name: Environment_37
       rect:
         serializedVersion: 2
-        x: 400
+        x: 2000
         y: 1600
         width: 400
         height: 400
@@ -970,7 +996,7 @@ TextureImporter:
       name: Environment_38
       rect:
         serializedVersion: 2
-        x: 800
+        x: 2400
         y: 1600
         width: 400
         height: 400
@@ -992,7 +1018,7 @@ TextureImporter:
       name: Environment_39
       rect:
         serializedVersion: 2
-        x: 1200
+        x: 2800
         y: 1600
         width: 400
         height: 400
@@ -1014,8 +1040,8 @@ TextureImporter:
       name: Environment_40
       rect:
         serializedVersion: 2
-        x: 1600
-        y: 1600
+        x: 400
+        y: 1200
         width: 400
         height: 400
       alignment: 0
@@ -1036,8 +1062,8 @@ TextureImporter:
       name: Environment_41
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 1600
+        x: 800
+        y: 1200
         width: 400
         height: 400
       alignment: 0
@@ -1058,8 +1084,8 @@ TextureImporter:
       name: Environment_42
       rect:
         serializedVersion: 2
-        x: 2400
-        y: 1600
+        x: 1200
+        y: 1200
         width: 400
         height: 400
       alignment: 0
@@ -1080,8 +1106,8 @@ TextureImporter:
       name: Environment_43
       rect:
         serializedVersion: 2
-        x: 2800
-        y: 1600
+        x: 2000
+        y: 1200
         width: 400
         height: 400
       alignment: 0
@@ -1102,8 +1128,8 @@ TextureImporter:
       name: Environment_44
       rect:
         serializedVersion: 2
-        x: 3200
-        y: 1600
+        x: 2400
+        y: 1200
         width: 400
         height: 400
       alignment: 0
@@ -1124,7 +1150,7 @@ TextureImporter:
       name: Environment_45
       rect:
         serializedVersion: 2
-        x: 0
+        x: 2800
         y: 1200
         width: 400
         height: 400
@@ -1147,7 +1173,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 400
-        y: 1200
+        y: 800
         width: 400
         height: 400
       alignment: 0
@@ -1169,7 +1195,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 800
-        y: 1200
+        y: 800
         width: 400
         height: 400
       alignment: 0
@@ -1191,7 +1217,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1200
-        y: 1200
+        y: 800
         width: 400
         height: 400
       alignment: 0
@@ -1212,8 +1238,8 @@ TextureImporter:
       name: Environment_49
       rect:
         serializedVersion: 2
-        x: 1600
-        y: 1200
+        x: 2000
+        y: 800
         width: 400
         height: 400
       alignment: 0
@@ -1234,8 +1260,8 @@ TextureImporter:
       name: Environment_50
       rect:
         serializedVersion: 2
-        x: 2000
-        y: 1200
+        x: 2400
+        y: 800
         width: 400
         height: 400
       alignment: 0
@@ -1256,8 +1282,8 @@ TextureImporter:
       name: Environment_51
       rect:
         serializedVersion: 2
-        x: 2400
-        y: 1200
+        x: 2800
+        y: 800
         width: 400
         height: 400
       alignment: 0
@@ -1278,8 +1304,8 @@ TextureImporter:
       name: Environment_52
       rect:
         serializedVersion: 2
-        x: 2800
-        y: 1200
+        x: 400
+        y: 400
         width: 400
         height: 400
       alignment: 0
@@ -1300,8 +1326,8 @@ TextureImporter:
       name: Environment_53
       rect:
         serializedVersion: 2
-        x: 3200
-        y: 1200
+        x: 800
+        y: 400
         width: 400
         height: 400
       alignment: 0
@@ -1322,8 +1348,8 @@ TextureImporter:
       name: Environment_54
       rect:
         serializedVersion: 2
-        x: 0
-        y: 800
+        x: 1200
+        y: 400
         width: 400
         height: 400
       alignment: 0
@@ -1345,7 +1371,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 400
-        y: 800
+        y: 0
         width: 400
         height: 400
       alignment: 0
@@ -1367,7 +1393,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 800
-        y: 800
+        y: 0
         width: 400
         height: 400
       alignment: 0
@@ -1380,424 +1406,6 @@ TextureImporter:
       bones: []
       spriteID: 8944375e0ee1d064b80b204976cd554b
       internalID: 10372528
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_57
-      rect:
-        serializedVersion: 2
-        x: 1200
-        y: 800
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8843eebda3aceeb4dbb8dc6861e3b89f
-      internalID: -1253798979
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_58
-      rect:
-        serializedVersion: 2
-        x: 1600
-        y: 800
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: efa75a57b402e6b4da081a1a0ea6c6b6
-      internalID: -1495483788
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_59
-      rect:
-        serializedVersion: 2
-        x: 2000
-        y: 800
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 61ec5a18bbdf80b429accfee2fc6520a
-      internalID: 126843045
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_60
-      rect:
-        serializedVersion: 2
-        x: 2400
-        y: 800
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b121c32592b771e4f8e1c095bd7eae98
-      internalID: 145814374
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_61
-      rect:
-        serializedVersion: 2
-        x: 2800
-        y: 800
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: c9bdeb1d897f07a408fb896c94d79b9e
-      internalID: -191904419
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_62
-      rect:
-        serializedVersion: 2
-        x: 3200
-        y: 800
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 83af92543a055d84083859f60625dcbf
-      internalID: 805585107
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_63
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 400
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 316e22027bc07f84a892978762dde89e
-      internalID: 197666532
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_64
-      rect:
-        serializedVersion: 2
-        x: 400
-        y: 400
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9aee8ad6e39feb143bf44f5a0fb4376e
-      internalID: 955788444
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_65
-      rect:
-        serializedVersion: 2
-        x: 800
-        y: 400
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 8a2273090c44a194dad3a637a8f78495
-      internalID: -1451291573
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_66
-      rect:
-        serializedVersion: 2
-        x: 1200
-        y: 400
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1d7a10c27edd43a4b971179b52755d96
-      internalID: -1866631504
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_67
-      rect:
-        serializedVersion: 2
-        x: 1600
-        y: 400
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7573aae0c5e4be84289013387ea63aec
-      internalID: -422415028
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_68
-      rect:
-        serializedVersion: 2
-        x: 2000
-        y: 400
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 97a01f8e27a7cfd48ac230da76613c2b
-      internalID: 1536733570
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_69
-      rect:
-        serializedVersion: 2
-        x: 2400
-        y: 400
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cac18ad7e80c0bb4ca4a412fa6c15646
-      internalID: -549153596
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_70
-      rect:
-        serializedVersion: 2
-        x: 2800
-        y: 400
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 23a6be43875f476429c52193ca40afb9
-      internalID: -380794396
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_71
-      rect:
-        serializedVersion: 2
-        x: 3200
-        y: 400
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 1611e5ee978b95e4a9aa6c7169587805
-      internalID: -1768973095
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_72
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d68c1411116b4ee48bac15cf518f4dff
-      internalID: -1540612827
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_73
-      rect:
-        serializedVersion: 2
-        x: 400
-        y: 0
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 6a8bbe859b45cca419dd8a62c9e1a954
-      internalID: 1565266254
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_74
-      rect:
-        serializedVersion: 2
-        x: 800
-        y: 0
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d5e030b52eda9394db97bfcfb4be809a
-      internalID: 667182673
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Environment_75
-      rect:
-        serializedVersion: 2
-        x: 1200
-        y: 0
-        width: 400
-        height: 400
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: d7cd284e5aec00049b82f1ac5e183f82
-      internalID: -836315789
       vertices: []
       indices: 
       edges: []
@@ -1871,27 +1479,8 @@ TextureImporter:
       Environment_54: -281865378
       Environment_55: -1341528177
       Environment_56: 10372528
-      Environment_57: -1253798979
-      Environment_58: -1495483788
-      Environment_59: 126843045
       Environment_6: -6081611462039590206
-      Environment_60: 145814374
-      Environment_61: -191904419
-      Environment_62: 805585107
-      Environment_63: 197666532
-      Environment_64: 955788444
-      Environment_65: -1451291573
-      Environment_66: -1866631504
-      Environment_67: -422415028
-      Environment_68: 1536733570
-      Environment_69: -549153596
       Environment_7: -2027170013
-      Environment_70: -380794396
-      Environment_71: -1768973095
-      Environment_72: -1540612827
-      Environment_73: 1565266254
-      Environment_74: 667182673
-      Environment_75: -836315789
       Environment_8: 503095554
       Environment_9: -98458103
   mipmapLimitGroupName: 

@@ -4,6 +4,7 @@ public class GrappleableEnemy : MonoBehaviour
 {
     private Rigidbody2D rb;
     private BasicEnemy basicEnemy;
+    private RangerEnemy rangerEnemy;
 
     [SerializeField] private LayerMask wallLayers;
 
@@ -17,13 +18,23 @@ public class GrappleableEnemy : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         basicEnemy = GetComponent<BasicEnemy>();
+        rangerEnemy = GetComponent<RangerEnemy>();
     }
 
     public void StartPull()
     {
         isBeingPulled = true;
 
-        basicEnemy.enabled = false;
+        if (basicEnemy != null)
+            basicEnemy.enabled = false;
+
+        if (rangerEnemy != null)
+        {
+            rangerEnemy.enabled = false;
+
+            if (rangerEnemy.rangeLine != null)
+                rangerEnemy.rangeLine.GetComponent<LineRenderer>().enabled = false;
+        }
 
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
@@ -39,7 +50,13 @@ public class GrappleableEnemy : MonoBehaviour
         isBeingPulled = false;
 
         rb.linearVelocity = Vector2.zero;
-        basicEnemy.enabled = true;
+        rb.angularVelocity = 0f;
+
+        if (basicEnemy != null)
+            basicEnemy.enabled = true;
+
+        if (rangerEnemy != null)
+            rangerEnemy.enabled = true;
     }
 
     public void PickUp(Transform holdPoint)
@@ -75,9 +92,14 @@ public class GrappleableEnemy : MonoBehaviour
         if (!isThrown)
             return;
 
-        if ((wallLayers.value & (1 << collision.gameObject.layer)) != 0)
-        {
+        bool hitWall = (wallLayers.value & (1 << collision.gameObject.layer)) != 0;
+
+        bool hitEnemy = (collision.gameObject.GetComponent<BasicEnemy>() != null || collision.gameObject.GetComponent<RangerEnemy>() != null);
+
+        if (hitEnemy)
+            Destroy(collision.gameObject);
+
+        if (hitWall || hitEnemy)
             Destroy(gameObject);
-        }
     }
 }

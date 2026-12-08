@@ -175,16 +175,17 @@ public class RangerEnemy : MonoBehaviour
         }
     }
 
-    
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject == player)
+        GrappleableEnemy enemy = GetComponent<GrappleableEnemy>();
+
+        if (collision.gameObject == player && (enemy == null || enemy.CanGrapple))
         {
-            // Stun the player for being hit and damage the enemy
             player.GetComponent<PlayerMovement>().HitByEnemy();
+
             Hit();
 
-            // Reset velocity of enemy so it doesn't go flying off infinitely
             rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
         }

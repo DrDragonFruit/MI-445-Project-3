@@ -44,6 +44,21 @@ public class GrapplingGun : MonoBehaviour
     private float orbitDirection = 1f;
     private RigidbodyType2D originalBodyType;
 
+    [Header("Enemy Grappling")]
+    [SerializeField] private LayerMask enemyLayers;
+    [SerializeField] private Transform enemyHoldPoint;
+    [SerializeField] private float enemyPullSpeed = 20f;
+    [SerializeField] private float enemyPickupDistance = 0.5f;
+    [SerializeField] private float enemyThrowSpeed = 25f;
+
+    private GrappleableEnemy targetEnemy;
+    private GrappleableEnemy heldEnemy;
+
+    private bool isPullingEnemy;
+
+    public bool IsPullingEnemy => isPullingEnemy;
+    public bool IsHoldingEnemy => heldEnemy != null;
+
     public bool IsOrbiting => isOrbiting;
 
     private void Awake()
@@ -71,10 +86,14 @@ public class GrapplingGun : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!isOrbiting) 
-            return;
-
-        Orbit();
+        if (isPullingEnemy)
+        {
+            PullEnemy();
+        }
+        else if (isOrbiting)
+        {
+            Orbit();
+        }
     }
 
     private void Orbit()
@@ -137,6 +156,9 @@ public class GrapplingGun : MonoBehaviour
 
     public void SetGrapplePoint()
     {
+        if (isOrbiting || isPullingEnemy || grappleRope.enabled)
+            return;
+
         Vector2 mousePos = GetMouseWorldPosition();
         Vector2 origin = firePoint.position;
         Vector2 direction = mousePos - origin;
@@ -145,20 +167,33 @@ public class GrapplingGun : MonoBehaviour
             return;
 
         int playerLayer = gunHolder.gameObject.layer;
-        int layerMask = grappleToAll ? ~(1 << playerLayer) : 1 << grappableLayerNumber;
+
+        int layerMask = grappleToAll ? ~(1 << playerLayer) : (1 << grappableLayerNumber) | enemyLayers.value;
 
         RaycastHit2D hit = Physics2D.Raycast(origin, direction.normalized, direction.magnitude, layerMask);
 
         if (hit.collider == null)
             return;
 
-        if (!grappleToAll && hit.collider.gameObject.layer != grappableLayerNumber)
-            return;
-
         if (hasMaxDistance && Vector2.Distance(hit.point, origin) > maxDistnace)
             return;
 
-        grapplePoint = hit.point;
+        GrappleableEnemy enemy = hit.collider.GetComponentInParent<GrappleableEnemy>();
+
+        if (enemy != null)
+        {
+            if (heldEnemy != null || !enemy.CanGrapple)
+                return;
+
+            targetEnemy = enemy;
+            grapplePoint = enemy.transform.position;
+        }
+        else
+        {
+            targetEnemy = null;
+            grapplePoint = hit.point;
+        }
+
         grappleDistanceVector = grapplePoint - (Vector2)gunPivot.position;
 
         grappleRope.enabled = true;
@@ -169,13 +204,21 @@ public class GrapplingGun : MonoBehaviour
         if (!playerMovement.IsGrappleHeld())
             return;
 
-        if (isOrbiting)
+        if (isOrbiting || isPullingEnemy)
             return;
 
         if (!grappleRope.enabled)
             return;
 
-        StartOrbit();
+        if (targetEnemy != null)
+        {
+            targetEnemy.StartPull();
+            isPullingEnemy = true;
+        }
+        else
+        {
+            StartOrbit();
+        }
     }
 
     private void StartOrbit()
@@ -216,11 +259,22 @@ public class GrapplingGun : MonoBehaviour
 
     public void StopGrapple()
     {
+        bool wasOrbiting = isOrbiting;
+
+        if (isPullingEnemy && targetEnemy != null)
+            targetEnemy.CancelPull();
+
+        targetEnemy = null;
+        isPullingEnemy = false;
         isOrbiting = false;
+
         grappleRope.enabled = false;
 
-        m_rigidbody.linearVelocity = (Vector2)gunHolder.right * playerMovement.CurrentSpeed;
-        m_rigidbody.angularVelocity = 0f;
+        if (wasOrbiting)
+        {
+            m_rigidbody.linearVelocity = (Vector2)gunHolder.right * playerMovement.CurrentSpeed;
+            m_rigidbody.angularVelocity = 0f;
+        }
     }
 
     private Vector2 GetMouseWorldPosition()
@@ -249,5 +303,47 @@ public class GrapplingGun : MonoBehaviour
             Gizmos.color = Color.green;
             Gizmos.DrawWireSphere(firePoint.position, maxDistnace);
         }
+    }
+
+    private void PullEnemy()
+    {
+        if (targetEnemy == null)
+        {
+            isPullingEnemy = false;
+            grappleRope.enabled = false;
+            return;
+        }
+
+        Vector2 holdPosition = enemyHoldPoint.position;
+
+        targetEnemy.PullTowards(holdPosition, enemyPullSpeed);
+
+        grapplePoint = targetEnemy.transform.position;
+        grappleDistanceVector = grapplePoint - (Vector2)gunPivot.position;
+
+        if (Vector2.Distance(grapplePoint, holdPosition) <= enemyPickupDistance)
+        {
+            heldEnemy = targetEnemy;
+            heldEnemy.PickUp(enemyHoldPoint);
+
+            targetEnemy = null;
+            isPullingEnemy = false;
+            grappleRope.enabled = false;
+        }
+    }
+
+    public void ThrowEnemy()
+    {
+        if (heldEnemy == null)
+            return;
+
+        Vector2 direction = GetMouseWorldPosition() - (Vector2)heldEnemy.transform.position;
+
+        if (direction.sqrMagnitude < 0.0001f)
+            return;
+
+        heldEnemy.Throw(direction.normalized, enemyThrowSpeed);
+
+        heldEnemy = null;
     }
 }

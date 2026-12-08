@@ -103,8 +103,11 @@ public class PlayerMovement : MonoBehaviour
             if (grapplingGun == null)
                 return;
 
-            if (grapple.WasPressedThisFrame())
+            if (grapple.WasPressedThisFrame() && !grapplingGun.IsHoldingEnemy)
                 grapplingGun.SetGrapplePoint();
+
+            if (grapple.WasPressedThisFrame() && grapplingGun.IsHoldingEnemy)
+                grapplingGun.ThrowEnemy();
 
             if (grapple.WasReleasedThisFrame())
                 grapplingGun.StopGrapple();
@@ -136,7 +139,6 @@ public class PlayerMovement : MonoBehaviour
 
             animatior.SetFloat("Speed", currentSpeed);
 
-            Debug.Log(currentMaxSpeed);
             if (currentSpeed == maxSpeeds[currentMaxSpeed])
             {
                 maxSpeedTimer += Time.fixedDeltaTime;

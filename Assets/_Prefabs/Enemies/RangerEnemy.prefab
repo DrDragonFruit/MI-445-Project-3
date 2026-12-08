@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4968823655819888487}
   - component: {fileID: 1408537450760820914}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -64,6 +64,81 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   collisionOffset: 0.02
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  enemyHoldPoint: {fileID: 0}
+  enemyPullSpeed: 20
+  enemyPickupDistance: 0.5
+  enemyThrowSpeed: 25
+--- !u!1 &1706758680690498284
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6035024222331099101}
+  - component: {fileID: 5609036203770263449}
+  m_Layer: 3
+  m_Name: GrappleCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6035024222331099101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706758680690498284}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1454066351149719009}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!58 &5609036203770263449
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1706758680690498284}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 2.6849575
 --- !u!1 &2850449055398799161
 GameObject:
   m_ObjectHideFlags: 0
@@ -75,7 +150,7 @@ GameObject:
   - component: {fileID: 4003911333946336557}
   - component: {fileID: 6157931042528847184}
   - component: {fileID: 317532587609056985}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Rope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -287,7 +362,8 @@ GameObject:
   - component: {fileID: 1270689359168617853}
   - component: {fileID: 917522802472170241}
   - component: {fileID: 2892895237311272520}
-  m_Layer: 0
+  - component: {fileID: 5941887090261846537}
+  m_Layer: 3
   m_Name: RangerEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -310,6 +386,7 @@ Transform:
   - {fileID: 4322398944088364561}
   - {fileID: 4968823655819888487}
   - {fileID: 865379097098515523}
+  - {fileID: 6035024222331099101}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &4182428116573587719
@@ -461,6 +538,24 @@ MonoBehaviour:
   attackSpeed: 2.5
   bulletSpeed: 10
   bulletDistanceToDestruction: 20
+--- !u!114 &5941887090261846537
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4115990288538729893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b4d4ae79c4c6404eb41d1eb64e66a54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrappleableEnemy
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 72
+  isThrown: 0
+  isHeld: 0
+  isBeingPulled: 0
 --- !u!1 &4497964962206939957
 GameObject:
   m_ObjectHideFlags: 0
@@ -471,7 +566,7 @@ GameObject:
   m_Component:
   - component: {fileID: 865379097098515523}
   - component: {fileID: 5713611413467934529}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Line
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -613,7 +708,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4322398944088364561}
   - component: {fileID: 3958218492495109726}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}

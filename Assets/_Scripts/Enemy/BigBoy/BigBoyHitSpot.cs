@@ -26,7 +26,7 @@ public class BigBoyHitSpot : MonoBehaviour
     {
         if (player != null && collision.gameObject == player)
         {
-            enemy.GetComponent<BigBoyEnemy>().Hit(true);
+            enemy.GetComponent<BigBoyEnemy>().Hit();
         }
     }
 }

@@ -123,4 +123,10 @@ public class TylerTasticScore : MonoBehaviour
     {
         RoomPaintPercentage.fillAmount = paintTracker.accessTotalPaintedPixels() / (paintTracker.accessCanvasPixels() * paintTracker.accessCanvasPaintPercentage());
     }
+
+    public float accessCurrentScore()
+    {
+        return floatCurrentRankNumber;
+    }
+
 }

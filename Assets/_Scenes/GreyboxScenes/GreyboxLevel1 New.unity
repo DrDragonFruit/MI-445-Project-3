@@ -1759,11 +1759,11 @@ MonoBehaviour:
   deceleration: 3
   timeAtMaxSpeed: 1.5
   maxSpeeds:
-  - 5
   - 10
-  - 15
+  - 17
   - 20
-  - 30
+  - 23
+  - 25
   paintSplatter: {fileID: 0}
   stunTimeOnHit: 0.25
   grapple:
@@ -2568,8 +2568,8 @@ LineRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 1}
+      key0: {r: 0.20109244, g: 0.8867924, b: 0.04601282, a: 1}
+      key1: {r: 0.20109244, g: 0.8867924, b: 0.04601282, a: 1}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -2593,7 +2593,7 @@ LineRenderer:
       atime6: 0
       atime7: 0
       m_Mode: 0
-      m_ColorSpace: -1
+      m_ColorSpace: 0
       m_NumColorKeys: 2
       m_NumAlphaKeys: 2
     numCornerVertices: 1
@@ -118982,7 +118982,7 @@ Transform:
   m_GameObject: {fileID: 2141415367}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -35.84737, y: 26.70962, z: 0.17}
+  m_LocalPosition: {x: -35.84737, y: 26.70962, z: 5}
   m_LocalScale: {x: 500, y: 500, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -119114,8 +119114,24 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1120529983}
     - target: {fileID: 4185484675251439036, guid: 79eface1e95c99a429de19070a4fd8a8, type: 3}
-      propertyPath: targetPlayer
+      propertyPath: isBarrel
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4185484675251439036, guid: 79eface1e95c99a429de19070a4fd8a8, type: 3}
+      propertyPath: targetPlayer
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6816553236834368736, guid: 79eface1e95c99a429de19070a4fd8a8, type: 3}
+      propertyPath: m_GravityScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6816553236834368736, guid: 79eface1e95c99a429de19070a4fd8a8, type: 3}
+      propertyPath: m_LinearDamping
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6816553236834368736, guid: 79eface1e95c99a429de19070a4fd8a8, type: 3}
+      propertyPath: m_AngularDamping
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 8613573078721305778, guid: 79eface1e95c99a429de19070a4fd8a8, type: 3}
       propertyPath: m_LocalPosition.x

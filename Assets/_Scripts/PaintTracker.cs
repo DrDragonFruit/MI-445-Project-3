@@ -40,6 +40,16 @@ public class PaintTracker : MonoBehaviour
         return totalPaintedPixels;
     }
 
+    public float accessCanvasPixels()
+    {
+        return currentCanvas.GetComponent<PaintManager>().returnPixelCount();
+    }
+
+    public float accessCanvasPaintPercentage()
+    {
+        return currentCanvas.GetComponent<PaintManager>().accessPaintPercentage();
+    }
+
     public float accessMapWidePaintedPixels()
     {
         return mapWidePaintedPixels;

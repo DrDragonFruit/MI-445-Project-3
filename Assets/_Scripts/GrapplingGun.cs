@@ -37,6 +37,7 @@ public class GrapplingGun : MonoBehaviour
     [Header("Orbit Collision")]
     [SerializeField] private LayerMask collisionLayers;
     [SerializeField] private float collisionOffset = 0.02f;
+    private bool hasHitWall = false;
 
     private readonly RaycastHit2D[] collisionHits = new RaycastHit2D[10];
 
@@ -125,11 +126,20 @@ public class GrapplingGun : MonoBehaviour
 
         if (hitCount > 0)
         {
-            if (playerMovement.kickBufferCounter <= 0f)
+
+            if (!hasHitWall)
+            {
+                hasHitWall = true;
+                playerMovement.StartWallKickGrace();
+            }
+
+            if (playerMovement.WallKickTimer <= 0f)
                 playerMovement.StopMovement();
 
             return;
         }
+
+        hasHitWall = false;
 
         Vector2 nextDirection = (nextPosition - grapplePoint).normalized;
         Vector2 tangent = new Vector2(-nextDirection.y, nextDirection.x) * orbitDirection;

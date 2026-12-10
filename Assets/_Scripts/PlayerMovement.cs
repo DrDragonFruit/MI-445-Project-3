@@ -63,6 +63,8 @@ public class PlayerMovement : MonoBehaviour
 
     private float curElapsedTimeStunned = 0.0f;
 
+    public float WallKickTimer => wallKickGraceTimer;
+
     public bool isGrappling;
 
     private void Awake()
@@ -171,7 +173,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 maxSpeedTimer += Time.fixedDeltaTime;
 
-                if (maxSpeedTimer >= timeAtMaxSpeed && currentMaxSpeed < maxSpeeds.Capacity - 2)
+                if (maxSpeedTimer >= timeAtMaxSpeed && currentMaxSpeed < maxSpeeds.Count - 2)
                 {
                     currentMaxSpeed++;
                     maxSpeedTimer = 0f;
@@ -192,8 +194,7 @@ public class PlayerMovement : MonoBehaviour
 
             if (isTurning)
             {
-                float nextAngle = Mathf.MoveTowardsAngle(
-                    rb.rotation, targetAngle, turnSpeed * Time.fixedDeltaTime);
+                float nextAngle = Mathf.MoveTowardsAngle(rb.rotation, targetAngle, turnSpeed * Time.fixedDeltaTime);
 
                 rb.MoveRotation(nextAngle);
 
@@ -226,7 +227,7 @@ public class PlayerMovement : MonoBehaviour
         //rb.linearVelocity *= boostAmount;
         //rb.angularVelocity *= boostAmount;
 
-        if (currentMaxSpeed < maxSpeeds.Capacity - 1)
+        if (currentMaxSpeed < maxSpeeds.Count - 1)
         {
             currentMaxSpeed++;
             currentSpeed = maxSpeeds[currentMaxSpeed];
@@ -358,5 +359,10 @@ public class PlayerMovement : MonoBehaviour
     {
         float targetRumble = currentMaxSpeed * rumblePerLevel;
         cameraNoise.AmplitudeGain = Mathf.Lerp(cameraNoise.AmplitudeGain, targetRumble, rumbleSmoothSpeed * Time.deltaTime);
+    }
+
+    public void StartWallKickGrace()
+    {
+        wallKickGraceTimer = wallKickGraceTime;
     }
 }

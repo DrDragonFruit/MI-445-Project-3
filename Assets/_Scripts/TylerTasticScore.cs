@@ -117,6 +117,8 @@ public class TylerTasticScore : MonoBehaviour
 
     private void UpdateStyleBar()
     {
+        
+
         StyleBar.fillAmount = (7 - floatCurrentRankNumber)/7;
     }
 

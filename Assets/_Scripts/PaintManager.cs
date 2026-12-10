@@ -31,7 +31,7 @@ public class PaintManager : MonoBehaviour
 	[SerializeField] PaintTracker paintTracker;
 	public UnityEvent abovePaintPercentage;
 
-	void Start()
+	void Awake()
 	{
 		meshRenderer = GetComponent<MeshRenderer>();
 		rt = new RenderTexture (1024, 1024, 32);  
@@ -80,7 +80,7 @@ public class PaintManager : MonoBehaviour
 					playerSpeed = rb.linearVelocity.magnitude;
 				}
 			}
-			CreateSplatter();
+			CreateSplatter(playerPos, playerSpeed);
     	}
 	}
 
@@ -120,12 +120,12 @@ public class PaintManager : MonoBehaviour
 		return requiredPaintPercentage;
 	}
 
-    public void CreateSplatter()
+	public void CreateSplatter(Transform pos, float stampsize)
 	{
 		Bounds mapBounds = meshRenderer.bounds;
 		
-		float quadX = Mathf.InverseLerp(mapBounds.min.x, mapBounds.max.x, playerPos.position.x);
-		float quadY = Mathf.InverseLerp(mapBounds.min.y, mapBounds.max.y, playerPos.position.y);
+		float quadX = Mathf.InverseLerp(mapBounds.min.x, mapBounds.max.x, pos.position.x);
+		float quadY = Mathf.InverseLerp(mapBounds.min.y, mapBounds.max.y, pos.position.y);
 		if (quadX <= 0f || quadX >= 1f || quadY <= 0f || quadY >= 1f)
 		{
 			return;
@@ -135,8 +135,8 @@ public class PaintManager : MonoBehaviour
 
 		stampTexture = randomSplatter();
 		
-		float quadWidth = (stampTexture.width * playerSpeed/2) / mapBounds.size.x;
-		float quadHeight = (stampTexture.height * playerSpeed/2) / mapBounds.size.y;
+		float quadWidth = (stampTexture.width * stampsize/2) / mapBounds.size.x;
+		float quadHeight = (stampTexture.height * stampsize/2) / mapBounds.size.y;
 		
 		/* if (roomCleared) //evil paint splash mechanic where the whole room gets flooded once you hit a certain percentage, it felt jank tho so its commented out
 		{

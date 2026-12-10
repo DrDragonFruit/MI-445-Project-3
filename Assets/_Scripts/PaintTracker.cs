@@ -15,18 +15,18 @@ public class PaintTracker : MonoBehaviour
     private float previousPaintedPixels;
     private bool hasRun;
     private PaintManager paintManager;
-    private GameObject currentCanvas;
+    [SerializeField] private GameObject currentCanvas;
     private int c;
 
     void Start()
     {
         if (paintCanvasses != null)
         {
+            currentCanvas = paintCanvasses[0];
             for (int i = 0; i < paintCanvasses.Count; i++)
             {
                 totalPixels += paintCanvasses[i].GetComponent<PaintManager>().returnPixelCount();
             }
-            currentCanvas = paintCanvasses[0];
         }
     }
 
@@ -131,7 +131,7 @@ public class PaintTracker : MonoBehaviour
             mapWidePaintedPixels += delta;
         }
         previousPaintedPixels = totalPaintedPixels;
-        Debug.Log($"Map Wide Painted Pixels: {mapWidePaintedPixels}");
+        //Debug.Log($"Map Wide Painted Pixels: {mapWidePaintedPixels}");
 
         float percentage = (matchCount / (float)pixels.Length) * 100f;
         return percentage;

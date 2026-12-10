@@ -52,6 +52,7 @@ public class TylerTasticScore : MonoBehaviour
         }
         UpdateChromaticAberration();
         UpdateStyleBar();
+        UpdateRoomPaintPercentage();
     }
 
     
@@ -121,7 +122,7 @@ public class TylerTasticScore : MonoBehaviour
 
     private void UpdateRoomPaintPercentage()
     {
-        RoomPaintPercentage.fillAmount = paintTracker.accessTotalPaintedPixels() / (paintTracker.accessCanvasPixels() * paintTracker.accessCanvasPaintPercentage());
+        RoomPaintPercentage.fillAmount = paintTracker.accessTotalPaintedPixels() / (paintTracker.accessCanvasPixels());
     }
 
     public float accessCurrentScore()

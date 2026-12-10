@@ -16,6 +16,8 @@ public class BasicEnemy : MonoBehaviour
     [SerializeField] private float pointYield = 100.0f;
     [SerializeField] private bool isBarrel = false;
     [SerializeField] Animator animator;
+    [SerializeField] PaintManager paintManager;
+    [SerializeField] Transform enemyTransform;
 
     [Tooltip("When enemy is hit, it is knocked back")]
     [SerializeField] private bool knockbackEnemyOnHit = true;
@@ -99,7 +101,7 @@ public class BasicEnemy : MonoBehaviour
     void Die()
     {
         UpdateScore();
-        SplatterPaint();
+        SplatterPaint(enemyTransform, 40);
         Destroy(gameObject);
     }
 
@@ -110,9 +112,9 @@ public class BasicEnemy : MonoBehaviour
     }
 
     // Create paint splatter on the ground
-    void SplatterPaint()
+    public void SplatterPaint(Transform transform, float stampsize)
     {
-        
+        paintManager.CreateSplatter(enemyTransform, 40);
     }
 
     // Knockback the enemy a distance

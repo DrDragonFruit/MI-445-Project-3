@@ -4,9 +4,10 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
+    public string levelName;
     public void StartButton()
     {
-        SceneManager.LoadScene("GreyboxLevel1 New");
+        SceneManager.LoadScene(levelName);
     }
 
     //public void LevelSelectButton()

@@ -29,8 +29,9 @@ public class RoombaEnemy : MonoBehaviour
     [Header("Other")]
     [SerializeField] private LayerMask wallLayer;
 
-    float nextX = 0f;
-    float nextY = 0f;
+    private float nextX = 0f;
+    private float nextY = 0f;
+    private bool isLaunched = false;
 
     private void Awake()
     {
@@ -47,73 +48,76 @@ public class RoombaEnemy : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        SuckPaint();
-
-        // Code that runs if enemy targets the player
-        if (targetPlayer)
+        if (isLaunched)
         {
-            // Make sure that a player was set
-            if (player != null)
+            return;
+        }
+
+        SuckPaint();
+        
+
+        // Make sure that a player was set
+        if (player != null)
+        {
+            // Get x and y values of both player and enemy for checking vision
+            float playerX = player.transform.position.x;
+            float playerY = player.transform.position.y;
+            float x = this.transform.position.x;
+            float y = this.transform.position.y;
+
+            float playerDist = Mathf.Sqrt(Mathf.Pow(playerX - x,2) + Mathf.Pow(playerY - y, 2));
+
+            Vector2 forward = transform.right;
+
+            CircleCollider2D circle = GetComponent<CircleCollider2D>();
+            float radius = circle.radius * Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.y)) * 0.8f;
+
+            RaycastHit2D hit = Physics2D.CircleCast(circle.bounds.center, radius, forward, 1, wallLayer);
+
+            if ((x == nextX && y == nextY) || hit.collider != null)
             {
-                // Get x and y values of both player and enemy for checking vision
-                float playerX = player.transform.position.x;
-                float playerY = player.transform.position.y;
-                float x = this.transform.position.x;
-                float y = this.transform.position.y;
+                nextX = x + Random.Range(-5, 6);
+                nextY = y + Random.Range(-5, 6);
+            }
 
-                float playerDist = Mathf.Sqrt(Mathf.Pow(playerX - x,2) + Mathf.Pow(playerY - y, 2));
+            if (playerDist <= visionRadius && targetPlayer)
+            {
+                // Calculate new coordinates and move the enemy
+                float angle = Mathf.Atan2(playerY - y, playerX - x);
 
-                Vector2 forward = transform.right;
+                float newX = x + speed * Time.deltaTime * Mathf.Cos(angle);
+                float newY = y + speed * Time.deltaTime * Mathf.Sin(angle);
 
-                CircleCollider2D circle = GetComponent<CircleCollider2D>();
-                float radius = circle.radius * Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.y)) * 0.8f;
+                transform.position = new Vector3(newX, newY, transform.position.z);
 
-                RaycastHit2D hit = Physics2D.CircleCast(circle.bounds.center, radius, forward, 1, wallLayer);
+                transform.rotation = Quaternion.Euler(0, 0, angle * Mathf.Rad2Deg);
+            } else
+            {
+                float dist = Mathf.Sqrt(Mathf.Pow(nextX - x, 2) + Mathf.Pow(nextY - y, 2));
+                float angle = Mathf.Atan2(nextY - y, nextX - x);
 
-                if ((x == nextX && y == nextY) || hit.collider != null)
+                float newX = x + speed * Time.deltaTime * Mathf.Cos(angle);
+                float newY = y + speed * Time.deltaTime * Mathf.Sin(angle);
+
+                if (dist > speed * Time.deltaTime)
                 {
-                    nextX = x + Random.Range(-5, 6);
-                    nextY = y + Random.Range(-5, 6);
-                }
-
-                if (playerDist <= visionRadius)
-                {
-                    // Calculate new coordinates and move the enemy
-                    float angle = Mathf.Atan2(playerY - y, playerX - x);
-
-                    float newX = x + speed * Time.deltaTime * Mathf.Cos(angle);
-                    float newY = y + speed * Time.deltaTime * Mathf.Sin(angle);
-
                     transform.position = new Vector3(newX, newY, transform.position.z);
 
                     transform.rotation = Quaternion.Euler(0, 0, angle * Mathf.Rad2Deg);
-                } else
-                {
-                    float dist = Mathf.Sqrt(Mathf.Pow(nextX - x, 2) + Mathf.Pow(nextY - y, 2));
-                    float angle = Mathf.Atan2(nextY - y, nextX - x);
-
-                    float newX = x + speed * Time.deltaTime * Mathf.Cos(angle);
-                    float newY = y + speed * Time.deltaTime * Mathf.Sin(angle);
-
-                    if (dist > speed * Time.deltaTime)
-                    {
-                        transform.position = new Vector3(newX, newY, transform.position.z);
-
-                        transform.rotation = Quaternion.Euler(0, 0, angle * Mathf.Rad2Deg);
-                    }
-                    else
-                    {
-                        transform.position = new Vector3(nextX, nextY, transform.position.z);
-
-                        transform.rotation = Quaternion.Euler(0, 0, angle * Mathf.Rad2Deg);
-                    }
                 }
-            } 
-            else
-            {
-                Debug.Log("Player not set!");
+                else
+                {
+                    transform.position = new Vector3(nextX, nextY, transform.position.z);
+
+                    transform.rotation = Quaternion.Euler(0, 0, angle * Mathf.Rad2Deg);
+                }
             }
         } 
+        else
+        {
+            Debug.Log("Player not set!");
+        }
+        
     }
 
     // When enemy is hit, remove health and destroy enemy if needed
@@ -132,7 +136,7 @@ public class RoombaEnemy : MonoBehaviour
     }
 
     // When an enemy dies, update the score and create a paint splatter before destroying the enemy
-    void Die()
+    public void Die()
     {
         UpdateScore();
         SplatterPaint();
@@ -184,14 +188,20 @@ public class RoombaEnemy : MonoBehaviour
     {
         if (collision.gameObject == player)
         {
-            // Stun the player for being hit and damage the enemy
-            player.GetComponent<PlayerMovement>().HitByEnemy();
-            Hit();
+            if (!isLaunched)
+            {
+                //// Stun the player for being hit and damage the enemy
+                //player.GetComponent<PlayerMovement>().HitByEnemy();
+                //Hit();
 
-            // Reset velocity of enemy so it doesn't go flying off infinitely
-            rb.linearVelocity = Vector2.zero;
-            rb.angularVelocity = 0f;
-        }
+                //// Reset velocity of enemy so it doesn't go flying off infinitely
+                //rb.linearVelocity = Vector2.zero;
+                //rb.angularVelocity = 0f;
+                GetComponent<KickableEnemy>().Launch(player.transform.right, 2);
+                transform.right = player.transform.right;
+                Launch();
+            }
+        } 
     }
 
     void SuckPaint()
@@ -199,9 +209,9 @@ public class RoombaEnemy : MonoBehaviour
 
     }
 
-    void SendFlying()
+    void Launch()
     {
-
+        isLaunched = true;
     }
 
 }

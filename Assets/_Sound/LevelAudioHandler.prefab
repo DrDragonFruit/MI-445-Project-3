@@ -10,8 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 6566699528904363661}
   - component: {fileID: -3156109055899777501}
+  - component: {fileID: 6827346202772203228}
   m_Layer: 0
-  m_Name: LevelMusicPlayer
+  m_Name: LevelAudioHandler
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -44,3 +45,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 132e9d1684b41c6459be2d434e43f06d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelMusicPlayer
+--- !u!114 &6827346202772203228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5565860310508822089}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48490fd1c209bb04ea9b9bb01be938a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SFXManager

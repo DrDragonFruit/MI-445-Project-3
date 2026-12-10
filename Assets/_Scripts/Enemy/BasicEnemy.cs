@@ -14,6 +14,8 @@ public class BasicEnemy : MonoBehaviour
     [SerializeField] private float visionRadius = 1.0f;
     [Tooltip("The amount of points rewarded on death")]
     [SerializeField] private float pointYield = 100.0f;
+    [SerializeField] private bool isBarrel = false;
+    [SerializeField] Animator animator;
 
     [Tooltip("When enemy is hit, it is knocked back")]
     [SerializeField] private bool knockbackEnemyOnHit = true;
@@ -64,8 +66,12 @@ public class BasicEnemy : MonoBehaviour
 
                     transform.position = new Vector3(newX, newY, transform.position.z);
 
+                    animator.SetBool("Moving", true);
+
                     transform.rotation = Quaternion.Euler(0, 0, angle * Mathf.Rad2Deg);
                 }
+                else
+                    animator.SetBool("Moving", false);
             } 
             else
             {
@@ -140,7 +146,7 @@ public class BasicEnemy : MonoBehaviour
     
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if ((collision.gameObject == player && GetComponent<GrappleableEnemy>().CanGrapple) || (collision.gameObject.GetComponent<BasicEnemy>() != null && GetComponent<GrappleableEnemy>().isThrown))
+        if ((collision.gameObject == player && GetComponent<GrappleableEnemy>().CanGrapple && !isBarrel) || (collision.gameObject.GetComponent<BasicEnemy>() != null && GetComponent<GrappleableEnemy>().isThrown))
         {
             if (collision.gameObject.GetComponent<BasicEnemy>() != null)
             {
@@ -149,6 +155,7 @@ public class BasicEnemy : MonoBehaviour
             }
 
             // Stun the player for being hit and damage the enemy
+            animator.SetTrigger("Attacking");
             player.GetComponent<PlayerMovement>().HitByEnemy();
             Hit();
 
@@ -160,6 +167,6 @@ public class BasicEnemy : MonoBehaviour
 
     void Attack()
     {
-
+        
     }
 }

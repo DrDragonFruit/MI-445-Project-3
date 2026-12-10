@@ -48,16 +48,24 @@ public class RangerEnemy : MonoBehaviour
 
     bool showLine = false;
 
+    //sound stuff
+    [SerializeField] GameObject warnsound;
+    [SerializeField] GameObject shootsound;
+    [SerializeField] bool warned = false;
+    [SerializeField] bool warnlock = false;
+    [SerializeField] Transform transform;
+    [SerializeField] SFXManager sfxmanager;
+
+    void Start() 
+    {
+        sfxmanager = GameObject.Find("LevelAudioHandler").GetComponent<SFXManager>();
+    }
+    //sound stuff
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         lineRenderer = rangeLine.GetComponent<LineRenderer>();
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
     }
 
     // Update is called once per frame
@@ -76,6 +84,7 @@ public class RangerEnemy : MonoBehaviour
             // Make sure that a player was set
             if (player != null)
             {
+                
                 // Get x and y values of both player and enemy for checking vision
                 float playerX = player.transform.position.x;
                 float playerY = player.transform.position.y;
@@ -87,6 +96,8 @@ public class RangerEnemy : MonoBehaviour
                 if (playerDist <= visionRadius)
                 {
                     showLine = true;
+                    //Sound effect triggerer
+                    warned = true;
 
                     // Calculate new coordinates and move the enemy
                     float angle = Mathf.Atan2(playerY - y, playerX - x);
@@ -109,6 +120,11 @@ public class RangerEnemy : MonoBehaviour
             {
                 Debug.Log("Player not set!");
             }
+        }
+        if (warned != warnlock) 
+        {
+            sfxmanager.InstantiateSFX(transform, warnsound);
+            warnlock = warned;
         }
     }
 
@@ -200,6 +216,7 @@ public class RangerEnemy : MonoBehaviour
             if (curAttackTime >= attackSpeed)
             {
                 curAttackTime = 0.0f;
+                sfxmanager.InstantiateSFX(transform, shootsound);
                 GameObject newBullet = Instantiate(bullet);
                 newBullet.GetComponent<RangedAttack>().SetSpeed(bulletSpeed);
                 newBullet.GetComponent<RangedAttack>().SetAngle(angle);

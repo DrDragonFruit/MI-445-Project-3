@@ -738,6 +738,10 @@ MonoBehaviour:
   knockbackAmount: 1
   player: {fileID: 0}
   targetPlayer: 1
+  warnsound: {fileID: 5330615326645645008, guid: 11fdd3464609e7b4b8baa43d54ed5b9d, type: 3}
+  diesound: {fileID: 5330615326645645008, guid: d64347542e000fa49bc4a10a2253e058, type: 3}
+  transform: {fileID: 8613573078721305778}
+  sfxmanager: {fileID: 0}
 --- !u!114 &5457097849801852390
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -91,7 +91,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_SpriteSortPoint: 0
 --- !u!61 &6514086314201593336
 BoxCollider2D:
@@ -152,3 +152,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlowTile
   player: {fileID: 0}
+  sound: {fileID: 5330615326645645008, guid: 40d6349d8a21b2e4aafd7aa069dedab8, type: 3}
+  transform: {fileID: 4572102165173036567}
+  sfxmanager: {fileID: 0}

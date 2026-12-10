@@ -152,3 +152,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoostTile
   player: {fileID: 0}
+  sound: {fileID: 5330615326645645008, guid: 28e38ae20ee46c0458da6a817beb706f, type: 3}
+  transform: {fileID: 5812220175532854384}
+  sfxmanager: {fileID: 0}

@@ -539,6 +539,12 @@ MonoBehaviour:
   attackSpeed: 2.5
   bulletSpeed: 10
   bulletDistanceToDestruction: 20
+  warnsound: {fileID: 5330615326645645008, guid: 11fdd3464609e7b4b8baa43d54ed5b9d, type: 3}
+  shootsound: {fileID: 5330615326645645008, guid: 7dfe685896b3f6141916c5501f30476f, type: 3}
+  warned: 0
+  warnlock: 0
+  transform: {fileID: 1454066351149719009}
+  sfxmanager: {fileID: 0}
 --- !u!114 &5941887090261846537
 MonoBehaviour:
   m_ObjectHideFlags: 0

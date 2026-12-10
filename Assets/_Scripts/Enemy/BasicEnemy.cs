@@ -28,15 +28,22 @@ public class BasicEnemy : MonoBehaviour
     [Tooltip("Whether the enemy targets/runs towards the player")]
     [SerializeField] bool targetPlayer = true;
 
+    //sound stuff
+    [SerializeField] GameObject warnsound;
+    [SerializeField] GameObject diesound;
+    [SerializeField] bool warned = false;
+    [SerializeField] Transform transform;
+    [SerializeField] SFXManager sfxmanager;
+
+    void Start() 
+    {
+        sfxmanager = GameObject.Find("LevelAudioHandler").GetComponent<SFXManager>();
+    }
+    //sound stuff
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-    }
-
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
     }
 
     // Update is called once per frame
@@ -78,6 +85,15 @@ public class BasicEnemy : MonoBehaviour
                 Debug.Log("Player not set!");
             }
         }
+
+        //sound stuff 2
+        if ((warned != animator.GetBool("Moving")) && animator.GetBool("Moving"))
+        {
+            sfxmanager.InstantiateSFX(transform, warnsound);
+            warned = animator.GetBool("Moving");
+        }
+        
+        //sound stuff 2
     }
 
     // When enemy is hit, remove health and destroy enemy if needed
@@ -87,6 +103,7 @@ public class BasicEnemy : MonoBehaviour
 
         if (hP <= 0)
         {
+            
             Die();
         } 
         else if (knockbackEnemyOnHit)
@@ -99,6 +116,9 @@ public class BasicEnemy : MonoBehaviour
     void Die()
     {
         UpdateScore();
+        //sound stuff 2
+        sfxmanager.InstantiateSFX(transform, diesound);
+        //sound stuff 2
         SplatterPaint();
         Destroy(gameObject);
     }

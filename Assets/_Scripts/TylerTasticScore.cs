@@ -12,11 +12,13 @@ using UnityEngine.Rendering.Universal;
 public class TylerTasticScore : MonoBehaviour
 {
     [SerializeField] private Sprite Generated, Dithered, Crunched, Brushed, Artistic, Stylized, Picteresque;
+    [SerializeField] private Image StyleBar, RoomPaintPercentage;
     [SerializeField] private float ParTime;
     [SerializeField] private int ParRank;
     [Range(0f, 1f)]
     [SerializeField] private float DifferenceBetweenRanks;
     public int CurrentRankNumber = 7;
+    public float floatCurrentRankNumber = 7f;
     private int CurrentCurrentRankNumber;
     public float CurrentPaintPercent = 0;
     private float totalPixels;
@@ -49,6 +51,7 @@ public class TylerTasticScore : MonoBehaviour
             startPaintScoring = true;
         }
         UpdateChromaticAberration();
+        UpdateStyleBar();
     }
 
     
@@ -64,6 +67,7 @@ public class TylerTasticScore : MonoBehaviour
         CurrentPaintPercent = ((paintTracker.accessMapWidePaintedPixels() / paintTracker.accessTotalPixels()));
         //Debug.Log(CurrentPaintPercent);
         CurrentRankNumber = Mathf.Clamp((int)(ParRank - Mathf.Log(CurrentPaintPercent / (CurrentTime/ParTime)) / Mathf.Log(1 + DifferenceBetweenRanks)), 1, 7);
+        floatCurrentRankNumber = Mathf.Clamp((ParRank - Mathf.Log(CurrentPaintPercent / (CurrentTime/ParTime)) / Mathf.Log(1 + DifferenceBetweenRanks)), 1f, 7f);
         updateStyleText();
         //Debug.Log("current rank number:" + CurrentRankNumber);
         }
@@ -108,5 +112,15 @@ public class TylerTasticScore : MonoBehaviour
         float t = Mathf.InverseLerp(7f, 1f, CurrentRankNumber);
         float targetIntensity = Mathf.Lerp(0, .25f, t);
         _chromaticAberration.intensity.value = Mathf.Lerp(_chromaticAberration.intensity.value, targetIntensity, Time.deltaTime * lerpSpeed);
+    }
+
+    private void UpdateStyleBar()
+    {
+        StyleBar.fillAmount = (7 - floatCurrentRankNumber)/7;
+    }
+
+    private void UpdateRoomPaintPercentage()
+    {
+        RoomPaintPercentage.fillAmount = paintTracker.accessTotalPaintedPixels() / (paintTracker.accessCanvasPixels() * paintTracker.accessCanvasPaintPercentage());
     }
 }

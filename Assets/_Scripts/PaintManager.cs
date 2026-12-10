@@ -115,6 +115,11 @@ public class PaintManager : MonoBehaviour
 		return roomCleared;
 	}
 
+	public float accessPaintPercentage()
+	{
+		return requiredPaintPercentage;
+	}
+
     public void CreateSplatter()
 	{
 		Bounds mapBounds = meshRenderer.bounds;

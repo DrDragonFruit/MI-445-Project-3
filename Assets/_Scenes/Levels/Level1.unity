@@ -3247,15 +3247,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7632203556245039181, guid: 7027ec79b447832498c60239af130496, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8384857683713154894, guid: 7027ec79b447832498c60239af130496, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 228.46
+      value: 228.46004
       objectReference: {fileID: 0}
     - target: {fileID: 8384857683713154894, guid: 7027ec79b447832498c60239af130496, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -65.1229
+      value: -65.122894
       objectReference: {fileID: 0}
     - target: {fileID: 8384857683713154894, guid: 7027ec79b447832498c60239af130496, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3263,7 +3263,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8384857683713154894, guid: 7027ec79b447832498c60239af130496, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00000035762784
+      value: 0.00000016391276
       objectReference: {fileID: 0}
     - target: {fileID: 8384857683713154894, guid: 7027ec79b447832498c60239af130496, type: 3}
       propertyPath: m_LocalRotation.x
@@ -324497,13 +324497,13 @@ MonoBehaviour:
     m_Priority: 0
   grapplingGun: {fileID: 1970046358}
   animatior: {fileID: 836716362}
-  coyoteTime: 1
+  coyoteTime: 0.5
   kickRange: 2
   wallLayer:
     serializedVersion: 2
     m_Bits: 64
   mainCamera: {fileID: 0}
-  wallKickGraceTime: 0.05
+  wallKickGraceTime: 0.5
   kickBufferCounter: 0
   currentSpeed: 0
   turnSpeed: 20

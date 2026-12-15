@@ -19,6 +19,8 @@ public class RangerEnemy : MonoBehaviour
     [SerializeField] private bool knockbackEnemyOnHit = true;
     [Tooltip("Amount the enemy is knocked back on hit")]
     [SerializeField] private float knockbackAmount = 1.0f;
+    [SerializeField] PaintManager paintManager;
+    [SerializeField] Transform enemyTransform;
 
     [Header("Player")]
     [Tooltip("Player object of the game. Can be left empty if the enemy doesn't target the player")]
@@ -131,7 +133,7 @@ public class RangerEnemy : MonoBehaviour
     void Die()
     {
         UpdateScore();
-        SplatterPaint();
+        SplatterPaint(enemyTransform, 40);
         Destroy(gameObject);
     }
 
@@ -142,9 +144,9 @@ public class RangerEnemy : MonoBehaviour
     }
 
     // Create paint splatter on the ground
-    void SplatterPaint()
+    public void SplatterPaint(Transform transform, float stampsize)
     {
-        
+        paintManager.CreateSplatter(enemyTransform, 40);
     }
 
     // Knockback the enemy a distance

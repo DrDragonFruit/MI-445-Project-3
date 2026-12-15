@@ -530,6 +530,8 @@ MonoBehaviour:
   pointYield: 100
   knockbackEnemyOnHit: 1
   knockbackAmount: 1
+  paintManager: {fileID: 0}
+  enemyTransform: {fileID: 1454066351149719009}
   player: {fileID: 0}
   targetPlayer: 1
   move: 0
@@ -554,6 +556,7 @@ MonoBehaviour:
   wallLayers:
     serializedVersion: 2
     m_Bits: 72
+  paintManager: {fileID: 0}
   isThrown: 0
   isHeld: 0
   isBeingPulled: 0

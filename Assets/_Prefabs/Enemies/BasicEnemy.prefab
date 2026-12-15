@@ -734,6 +734,8 @@ MonoBehaviour:
   pointYield: 100
   isBarrel: 0
   animator: {fileID: 4787201631817804822}
+  paintManager: {fileID: 0}
+  enemyTransform: {fileID: 8613573078721305778}
   knockbackEnemyOnHit: 1
   knockbackAmount: 1
   player: {fileID: 0}

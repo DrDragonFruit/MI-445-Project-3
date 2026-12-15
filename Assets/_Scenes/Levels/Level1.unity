@@ -457793,7 +457793,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   enemyHoldPoint: {fileID: 1836823003}
-  enemyPullSpeed: 25
+  enemyPullSpeed: 50
   enemyPickupDistance: 6
   enemyThrowSpeed: 30
 --- !u!4 &1970046359

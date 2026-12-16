@@ -150,7 +150,7 @@ public class BigBoyEnemy : MonoBehaviour
     }
 
     // When an enemy dies, update the score and create a paint splatter before destroying the enemy
-    void Die()
+    public void Die()
     {
         UpdateScore();
         SplatterPaint(enemyTransform, splatSize);

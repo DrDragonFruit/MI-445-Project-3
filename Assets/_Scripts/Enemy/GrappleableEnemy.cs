@@ -124,12 +124,49 @@ public class GrappleableEnemy : MonoBehaviour
 
         bool hitWall = (wallLayers.value & (1 << collision.gameObject.layer)) != 0;
 
-        bool hitEnemy = (collision.gameObject.GetComponent<BasicEnemy>() != null || collision.gameObject.GetComponent<RangerEnemy>() != null);
+        bool hitEnemy = collision.gameObject.GetComponent<BasicEnemy>() != null || collision.gameObject.GetComponent<RangerEnemy>() != null || collision.gameObject.GetComponent<RoombaEnemy>() != null || collision.gameObject.GetComponent<BigBoyEnemy>() != null || gameObject.GetComponent<DodgerEnemy>() != null;
 
         if (hitEnemy)
-            Destroy(collision.gameObject);
+        {
+            if (collision.gameObject.GetComponent<BasicEnemy>() != null)
+            {
+                collision.gameObject.GetComponent<BasicEnemy>().Die();
+            }
+            if (collision.gameObject.GetComponent<RangerEnemy>() != null)
+            {
+                collision.gameObject.GetComponent<RangerEnemy>().Die();
+            }
+            if (collision.gameObject.GetComponent<RoombaEnemy>() != null)
+            {
+                collision.gameObject.GetComponent<RoombaEnemy>().Die();
+            }
+            if (collision.gameObject.GetComponent<BigBoyEnemy>() != null)
+            {
+                collision.gameObject.GetComponent<BigBoyEnemy>().Die();
+            }
+            if (collision.gameObject.GetComponent<DodgerEnemy>() != null)
+            {
+                collision.gameObject.GetComponent<DodgerEnemy>().Die();
+            }
+        }
+        
 
         if (hitWall || hitEnemy)
-            Destroy(gameObject);
+        {
+            if (basicEnemy != null)
+            basicEnemy.Die();
+
+            if (rangerEnemy != null)
+            rangerEnemy.Die();
+
+            if (roombaEnemy != null)
+            roombaEnemy.Die();
+
+            if (bigBoyEnemy != null)
+            bigBoyEnemy.Die();
+
+            if (dodgerEnemy != null)
+            dodgerEnemy.Die();
+        }
     }
 }

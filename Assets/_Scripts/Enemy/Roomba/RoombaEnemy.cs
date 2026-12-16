@@ -190,16 +190,13 @@ public class RoombaEnemy : MonoBehaviour
         {
             if (!isLaunched)
             {
-                //// Stun the player for being hit and damage the enemy
-                //player.GetComponent<PlayerMovement>().HitByEnemy();
-                //Hit();
+                // Stun the player for being hit and damage the enemy
+                player.GetComponent<PlayerMovement>().HitByEnemy();
+                Hit();
 
-                //// Reset velocity of enemy so it doesn't go flying off infinitely
-                //rb.linearVelocity = Vector2.zero;
-                //rb.angularVelocity = 0f;
-                GetComponent<KickableEnemy>().Launch(player.transform.right, 2);
-                transform.right = player.transform.right;
-                Launch();
+                // Reset velocity of enemy so it doesn't go flying off infinitely
+                rb.linearVelocity = Vector2.zero;
+                rb.angularVelocity = 0f;
             }
         } 
     }
@@ -209,8 +206,9 @@ public class RoombaEnemy : MonoBehaviour
 
     }
 
-    void Launch()
+    public void Launch()
     {
+        transform.right = player.transform.right;
         isLaunched = true;
     }
 

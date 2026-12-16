@@ -19,6 +19,11 @@ public class KickableEnemy : MonoBehaviour
     {
         isLaunched = true;
 
+        if (roombaEnemy != null)
+        {
+            roombaEnemy.Launch();
+        }
+
         transform.SetParent(null);
 
         rb.simulated = true;

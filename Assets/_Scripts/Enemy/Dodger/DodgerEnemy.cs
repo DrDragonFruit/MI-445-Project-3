@@ -152,7 +152,7 @@ public class DodgerEnemy : MonoBehaviour
     }
 
     // Create paint splatter on the ground
-    void SplatterPaint(Transform transform, float stampsize)
+    public void SplatterPaint(Transform transform, float stampsize)
     {
         paintManager.CreateSplatter(enemyTransform, stampsize);
     }

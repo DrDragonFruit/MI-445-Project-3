@@ -146,7 +146,7 @@ public class RangerEnemy : MonoBehaviour
     // Create paint splatter on the ground
     public void SplatterPaint(Transform transform, float stampsize)
     {
-        paintManager.CreateSplatter(enemyTransform, 40);
+        paintManager.CreateSplatter(enemyTransform, stampsize);
     }
 
     // Knockback the enemy a distance

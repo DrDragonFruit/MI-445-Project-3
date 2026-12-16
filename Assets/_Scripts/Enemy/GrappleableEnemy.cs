@@ -8,6 +8,7 @@ public class GrappleableEnemy : MonoBehaviour
     private BigBoyEnemy bigBoyEnemy;
     private DodgerEnemy dodgerEnemy;
     private RoombaEnemy roombaEnemy;
+    private Transform enemyTransform;
 
     [SerializeField] private LayerMask wallLayers;
 
@@ -25,6 +26,8 @@ public class GrappleableEnemy : MonoBehaviour
         bigBoyEnemy = GetComponent<BigBoyEnemy>();
         dodgerEnemy = GetComponent<DodgerEnemy>();
         roombaEnemy = GetComponent<RoombaEnemy>();
+
+        enemyTransform = transform;
     }
 
     public void StartPull()
@@ -167,6 +170,26 @@ public class GrappleableEnemy : MonoBehaviour
 
             if (dodgerEnemy != null)
             dodgerEnemy.Die();
+        }
+    }
+    public void Update()
+    {
+        if (isThrown)
+        {
+            if (basicEnemy != null)
+            basicEnemy.SplatterPaint(enemyTransform, 10);
+
+            if (rangerEnemy != null)
+            rangerEnemy.SplatterPaint(enemyTransform, 10);
+
+            if (roombaEnemy != null)
+            roombaEnemy.SplatterPaint(enemyTransform, 10);
+
+            if (bigBoyEnemy != null)
+            bigBoyEnemy.SplatterPaint(enemyTransform, 10);
+
+            if (dodgerEnemy != null)
+            dodgerEnemy.SplatterPaint(enemyTransform, 10);
         }
     }
 }

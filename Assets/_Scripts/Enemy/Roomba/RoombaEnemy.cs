@@ -14,6 +14,11 @@ public class RoombaEnemy : MonoBehaviour
     [SerializeField] private float visionRadius = 1.0f;
     [Tooltip("The amount of points rewarded on death")]
     [SerializeField] private float pointYield = 100.0f;
+    [SerializeField] private float splatSize = 20.0f;
+    [SerializeField] private bool isBarrel = false;
+    [SerializeField] Animator animator;
+    [SerializeField] PaintManager paintManager;
+    [SerializeField] Transform enemyTransform;
 
     [Tooltip("When enemy is hit, it is knocked back")]
     [SerializeField] private bool knockbackEnemyOnHit = true;
@@ -139,7 +144,7 @@ public class RoombaEnemy : MonoBehaviour
     public void Die()
     {
         UpdateScore();
-        SplatterPaint();
+        SplatterPaint(enemyTransform, splatSize);
         Destroy(gameObject);
     }
 
@@ -150,9 +155,9 @@ public class RoombaEnemy : MonoBehaviour
     }
 
     // Create paint splatter on the ground
-    void SplatterPaint()
+    void SplatterPaint(Transform transform, float stampsize)
     {
-        
+        paintManager.CreateSplatter(enemyTransform, stampsize);
     }
 
     // Knockback the enemy a distance
@@ -186,8 +191,14 @@ public class RoombaEnemy : MonoBehaviour
     
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject == player)
+        if ((collision.gameObject == player && GetComponent<GrappleableEnemy>().CanGrapple && !isBarrel) || (collision.gameObject.GetComponent<RoombaEnemy>() != null && GetComponent<GrappleableEnemy>().isThrown))
         {
+            if (collision.gameObject.GetComponent<RoombaEnemy>() != null)
+            {
+                Destroy(collision.gameObject);
+                return;
+            }
+
             if (!isLaunched)
             {
                 // Stun the player for being hit and damage the enemy
@@ -198,7 +209,7 @@ public class RoombaEnemy : MonoBehaviour
                 rb.linearVelocity = Vector2.zero;
                 rb.angularVelocity = 0f;
             }
-        } 
+        }
     }
 
     void SuckPaint()

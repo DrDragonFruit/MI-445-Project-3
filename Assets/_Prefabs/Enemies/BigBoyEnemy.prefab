@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3202938414063944052}
   - component: {fileID: 6668168698289097487}
   - component: {fileID: 3989410576451054582}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: HitSpot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -162,7 +162,7 @@ GameObject:
   m_Component:
   - component: {fileID: 69805643974459642}
   - component: {fileID: 3353561930795031235}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -235,7 +235,7 @@ GameObject:
   - component: {fileID: 983763725631851492}
   - component: {fileID: 4388148712040675391}
   - component: {fileID: 2875563400005017119}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: AttackSpot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -386,7 +386,7 @@ GameObject:
   - component: {fileID: 8593251876198504612}
   - component: {fileID: 8714453548924049946}
   - component: {fileID: 2167949177346515284}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Rope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -595,7 +595,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8547679193654213728}
   - component: {fileID: 2605442011589063919}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -686,7 +686,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1361640466443652527}
   - component: {fileID: 2121943609756267367}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -780,7 +780,8 @@ GameObject:
   - component: {fileID: 2360112750113087726}
   - component: {fileID: 160872360782575858}
   - component: {fileID: 7532727454704978266}
-  m_Layer: 0
+  - component: {fileID: 2321826017637170651}
+  m_Layer: 3
   m_Name: BigBoyEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -962,3 +963,21 @@ MonoBehaviour:
   targetPlayer: 1
   hitObject: {fileID: 184903907981944721}
   attackObject: {fileID: 6650588726726686016}
+--- !u!114 &2321826017637170651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9186886911361870352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b4d4ae79c4c6404eb41d1eb64e66a54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrappleableEnemy
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 72
+  isThrown: 0
+  isHeld: 0
+  isBeingPulled: 0

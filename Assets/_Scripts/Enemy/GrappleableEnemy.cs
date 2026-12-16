@@ -5,6 +5,8 @@ public class GrappleableEnemy : MonoBehaviour
     private Rigidbody2D rb;
     private BasicEnemy basicEnemy;
     private RangerEnemy rangerEnemy;
+    private BigBoyEnemy bigBoyEnemy;
+    private DodgerEnemy dodgerEnemy;
     private RoombaEnemy roombaEnemy;
 
     [SerializeField] private LayerMask wallLayers;
@@ -20,6 +22,8 @@ public class GrappleableEnemy : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         basicEnemy = GetComponent<BasicEnemy>();
         rangerEnemy = GetComponent<RangerEnemy>();
+        bigBoyEnemy = GetComponent<BigBoyEnemy>();
+        dodgerEnemy = GetComponent<DodgerEnemy>();
         roombaEnemy = GetComponent<RoombaEnemy>();
     }
 
@@ -41,6 +45,16 @@ public class GrappleableEnemy : MonoBehaviour
         if (roombaEnemy != null)
         {
             roombaEnemy.enabled = false;
+        }
+
+        if (dodgerEnemy != null)
+        {
+            dodgerEnemy.enabled = false;
+        }
+
+        if (bigBoyEnemy != null)
+        {
+            bigBoyEnemy.enabled = false;
         }
 
         rb.linearVelocity = Vector2.zero;
@@ -67,6 +81,12 @@ public class GrappleableEnemy : MonoBehaviour
 
         if (roombaEnemy != null)
             roombaEnemy.enabled = true;
+
+        if (bigBoyEnemy != null)
+            bigBoyEnemy.enabled = true;
+
+        if (dodgerEnemy != null)
+            dodgerEnemy.enabled = true;
     }
 
     public void PickUp(Transform holdPoint)

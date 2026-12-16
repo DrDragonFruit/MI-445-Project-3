@@ -5,6 +5,7 @@ public class GrappleableEnemy : MonoBehaviour
     private Rigidbody2D rb;
     private BasicEnemy basicEnemy;
     private RangerEnemy rangerEnemy;
+    private RoombaEnemy roombaEnemy;
 
     [SerializeField] private LayerMask wallLayers;
 
@@ -19,6 +20,7 @@ public class GrappleableEnemy : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         basicEnemy = GetComponent<BasicEnemy>();
         rangerEnemy = GetComponent<RangerEnemy>();
+        roombaEnemy = GetComponent<RoombaEnemy>();
     }
 
     public void StartPull()
@@ -34,6 +36,11 @@ public class GrappleableEnemy : MonoBehaviour
 
             if (rangerEnemy.rangeLine != null)
                 rangerEnemy.rangeLine.GetComponent<LineRenderer>().enabled = false;
+        }
+
+        if (roombaEnemy != null)
+        {
+            roombaEnemy.enabled = false;
         }
 
         rb.linearVelocity = Vector2.zero;
@@ -57,6 +64,9 @@ public class GrappleableEnemy : MonoBehaviour
 
         if (rangerEnemy != null)
             rangerEnemy.enabled = true;
+
+        if (roombaEnemy != null)
+            roombaEnemy.enabled = true;
     }
 
     public void PickUp(Transform holdPoint)

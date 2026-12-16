@@ -42,6 +42,8 @@ public class BigBoyEnemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        // Set player in both enemy spot objects
+        // These are used to allow for different interactions depending on where the player hits the enemy
         if (hitObject != null)
         {
             hitObject.GetComponent<BigBoyHitSpot>().SetPlayer(player);
@@ -82,17 +84,36 @@ public class BigBoyEnemy : MonoBehaviour
                     float angle = Mathf.Atan2(playerY - y, playerX - x);
                     float curAngle = transform.rotation.eulerAngles.z * Mathf.Deg2Rad;
 
+                    // Fix angle so they are positive
+                    if (angle > 2 * Mathf.PI)
+                    {
+                        angle -= 2 * Mathf.PI;
+                    }
+                    else if (angle < 0)
+                    {
+                        angle += 2 * Mathf.PI;
+                    }
+
+                    if (curAngle > 2 * Mathf.PI)
+                    {
+                        curAngle -= 2 * Mathf.PI;
+                    } else if (curAngle < 0)
+                    {
+                        curAngle += 2 * Mathf.PI;
+                    }
+
                     float diffAngle = angle - curAngle;
 
+                    // Update angle to make it so the enemy turns over time, not instantly
                     if (diffAngle < 0)
                     {
                         angle = curAngle + Mathf.Max(diffAngle, -turnSpeed * Mathf.Deg2Rad) * Time.deltaTime;
                     } else if (diffAngle > 0)
                     {
                         angle = curAngle + Mathf.Min(diffAngle, turnSpeed * Mathf.Deg2Rad) * Time.deltaTime;
-                    } 
+                    }
 
-                        float newX = x + speed * Time.deltaTime * Mathf.Cos(angle);
+                    float newX = x + speed * Time.deltaTime * Mathf.Cos(angle);
                     float newY = y + speed * Time.deltaTime * Mathf.Sin(angle);
 
                     transform.position = new Vector3(newX, newY, transform.position.z);
@@ -108,9 +129,10 @@ public class BigBoyEnemy : MonoBehaviour
     }
 
     // When enemy is hit, remove health and destroy enemy if needed
-    public void Hit()
+    public void Hit(bool takeDamage = true)
     {
-        hP -= 1;
+        if (takeDamage)
+            hP -= 1;
 
         if (hP <= 0)
         {
@@ -170,14 +192,13 @@ public class BigBoyEnemy : MonoBehaviour
         }
     }
 
-    
+    // Runs when the attackSpot object is hit by the player
     public void AttackCollision()
     {
         
         // Stun the player for being hit and damage the enemy
         player.GetComponent<PlayerMovement>().HitByEnemy();
-        hP += 1;
-        Hit();
+        Hit(false);
 
         // Reset velocity of enemy so it doesn't go flying off infinitely
         rb.linearVelocity = Vector2.zero;

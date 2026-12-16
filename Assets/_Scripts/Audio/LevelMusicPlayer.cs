@@ -23,9 +23,11 @@ public class LevelMusicPlayer : MonoBehaviour
     [SerializeField] private float sVol;
     [SerializeField] private float pVol;
 
+    
+
 
     void FixedUpdate()
-    {
+    { 
         rank = TTS.AccessCurrentRank();
         //rank block g
         mixer.GetFloat("volumeG", out gVol);
@@ -73,6 +75,7 @@ public class LevelMusicPlayer : MonoBehaviour
         
         mixer.SetFloat("volumeC", cVol);
         //rank block b
+        mixer.GetFloat("volumeB", out bVol);
         if (rank == 4) {
             if (bVol < activeJump) {
                 bVol = activeJump;
@@ -86,7 +89,7 @@ public class LevelMusicPlayer : MonoBehaviour
 
         mixer.SetFloat("volumeB", bVol);
         //rank block a
-        mixer.SetFloat("volumeA", aVol);
+        mixer.GetFloat("volumeA", out aVol);
 
         if (rank == 3) {
             if (aVol < activeJump) {
@@ -101,7 +104,7 @@ public class LevelMusicPlayer : MonoBehaviour
 
         mixer.SetFloat("volumeA", aVol);
         //rank block s
-        mixer.SetFloat("volumeS", sVol);
+        mixer.GetFloat("volumeS", out sVol);
 
         if (rank == 2) {
             if (sVol < activeJump) {
@@ -116,7 +119,7 @@ public class LevelMusicPlayer : MonoBehaviour
 
         mixer.SetFloat("volumeS", sVol);
         //rank block p
-        mixer.SetFloat("volumeP", pVol);
+        mixer.GetFloat("volumeP", out pVol);
 
         if (rank == 1) {
             if (pVol < activeJump) {

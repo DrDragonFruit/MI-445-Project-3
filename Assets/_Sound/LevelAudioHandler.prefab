@@ -54,8 +54,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelMusicPlayer
   mixer: {fileID: 24100000, guid: 92b0824319a7a5d44ab709cbe1afdb71, type: 2}
   TTS: {fileID: 0}
-  tick: 2
-  minimum: -20
+  tick: 0.2
+  minimum: -50
   activeJump: -10
   rank: 7
   gVol: 0
@@ -88,7 +88,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 2219939660924341177, guid: 92b0824319a7a5d44ab709cbe1afdb71, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: f28b23262150992448e5df4891b7203b, type: 3}
+  m_Resource: {fileID: 8300000, guid: 54fa50f6ddefdf945a50c54933e60eba, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -185,7 +185,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 1955131278656362468, guid: 92b0824319a7a5d44ab709cbe1afdb71, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: f28b23262150992448e5df4891b7203b, type: 3}
+  m_Resource: {fileID: 8300000, guid: 54fa50f6ddefdf945a50c54933e60eba, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -282,7 +282,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -6646681669096588919, guid: 92b0824319a7a5d44ab709cbe1afdb71, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 6c0bfbfaa248e4a4a8e7d3d1ff7cb823, type: 3}
+  m_Resource: {fileID: 8300000, guid: 2e971da512a06f14fa5605e4ed1fe7b2, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -379,7 +379,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 7826829478915236368, guid: 92b0824319a7a5d44ab709cbe1afdb71, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 91a975cfa4faeeb4a89d3c117f764e48, type: 3}
+  m_Resource: {fileID: 8300000, guid: 75ba6f70d44f1f9488ea4168bded9e37, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -476,7 +476,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 9184157173656887840, guid: 92b0824319a7a5d44ab709cbe1afdb71, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: cc89c0dd932275e40a705f92f97d7179, type: 3}
+  m_Resource: {fileID: 8300000, guid: b89e9bcbaf04b994da6afc33f671805c, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -573,7 +573,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 6002157513629159890, guid: 92b0824319a7a5d44ab709cbe1afdb71, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: cc89c0dd932275e40a705f92f97d7179, type: 3}
+  m_Resource: {fileID: 8300000, guid: b89e9bcbaf04b994da6afc33f671805c, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1
@@ -670,7 +670,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -1374437515817067317, guid: 92b0824319a7a5d44ab709cbe1afdb71, type: 2}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: cc89c0dd932275e40a705f92f97d7179, type: 3}
+  m_Resource: {fileID: 8300000, guid: b89e9bcbaf04b994da6afc33f671805c, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1

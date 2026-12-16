@@ -269697,7 +269697,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -2
+  m_SortingOrder: -10
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -327947,12 +327947,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
   movementSpeed: 5
   deceleration: 3
-  timeAtMaxSpeed: 1.5
+  timeAtMaxSpeed: 3
   maxSpeeds:
-  - 5
   - 10
   - 15
   - 18
+  - 20
   - 23
   paintSplatter: {fileID: 0}
   stunTimeOnHit: 0.25
@@ -327974,6 +327974,9 @@ MonoBehaviour:
   wallLayer:
     serializedVersion: 2
     m_Bits: 64
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 0
   mainCamera: {fileID: 0}
   wallKickGraceTime: 0.5
   kickBufferCounter: 0
@@ -327982,8 +327985,8 @@ MonoBehaviour:
   cinemachineCamera: {fileID: 1162473996}
   impulseSource: {fileID: 1120529990}
   cameraNoise: {fileID: 1162473993}
-  rumblePerLevel: 0.3
-  rumbleSmoothSpeed: 5
+  rumblePerLevel: 0.1
+  rumbleSmoothSpeed: 2
   baseZoom: 8
   zoomPerLevel: 3
   zoomSpeed: 1
@@ -328603,7 +328606,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b5d7c088409d9a40b7b09aa707777f8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineOrbitalFollow
-  TargetOffset: {x: 0, y: 0, z: 0}
+  TargetOffset: {x: 0, y: 0, z: -30}
   TrackerSettings:
     BindingMode: 4
     PositionDamping: {x: 0, y: 0, z: 0}
@@ -328706,7 +328709,7 @@ Transform:
   m_GameObject: {fileID: 1162473992}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.95, y: 5.0735292, z: -4.7685847}
+  m_LocalPosition: {x: -8.95, y: 5.0735292, z: -34.768585}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -462888,7 +462891,7 @@ Transform:
   m_GameObject: {fileID: 1756764855}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.95, y: 5.0735292, z: -4.7685847}
+  m_LocalPosition: {x: -8.95, y: 5.0735292, z: -34.768585}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

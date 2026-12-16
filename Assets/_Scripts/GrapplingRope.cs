@@ -20,6 +20,9 @@ public class GrapplingRope : MonoBehaviour
     public AnimationCurve ropeProgressionCurve;
     [SerializeField][Range(1, 50)] private float ropeProgressionSpeed = 1;
 
+    [Header("Hook Sprite")]
+    [SerializeField] private Transform hookSprite;
+
     float moveTime = 0;
 
     [HideInInspector] public bool isGrappling = true;
@@ -36,12 +39,18 @@ public class GrapplingRope : MonoBehaviour
         LinePointsToFirePoint();
 
         m_lineRenderer.enabled = true;
+
+        if (hookSprite != null)
+            hookSprite.gameObject.SetActive(true);
     }
 
     private void OnDisable()
     {
         m_lineRenderer.enabled = false;
         isGrappling = false;
+
+        if (hookSprite != null)
+            hookSprite.gameObject.SetActive(false);
     }
 
     private void LinePointsToFirePoint()
@@ -56,6 +65,8 @@ public class GrapplingRope : MonoBehaviour
     {
         moveTime += Time.deltaTime;
         DrawRope();
+
+        UpdateHookSprite(m_lineRenderer);
     }
 
     void DrawRope()
@@ -116,5 +127,20 @@ public class GrapplingRope : MonoBehaviour
     {
         m_lineRenderer.SetPosition(0, grapplingGun.firePoint.position);
         m_lineRenderer.SetPosition(1, grapplingGun.grapplePoint);
+    }
+
+    private void UpdateHookSprite(LineRenderer lineRenderer)
+    {
+        int lastIndex = lineRenderer.positionCount - 1;
+
+        if (lastIndex < 1)
+            return;
+
+        Vector3 endPosition = lineRenderer.GetPosition(lastIndex);
+        Vector3 previousPosition = lineRenderer.GetPosition(lastIndex - 1);
+
+        hookSprite.position = endPosition;
+
+        Vector2 direction = endPosition - previousPosition;
     }
 }

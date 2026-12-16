@@ -2,9 +2,12 @@ using NUnit.Framework;
 using System.Collections.Generic;
 using Unity.Cinemachine;
 using Unity.Mathematics;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Android;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using static UnityEngine.LowLevelPhysics2D.PhysicsShape;
 
 public class PlayerMovement : MonoBehaviour
@@ -27,10 +30,13 @@ public class PlayerMovement : MonoBehaviour
     public InputAction grapple;
     private InputAction kick;
     private InputAction hone;
+    private InputAction pause;
+    private bool paused = false;
 
     [Header("References")]
     [SerializeField] private GrapplingGun grapplingGun;
     public Animator animatior;
+    [SerializeField] private GameObject pauseMenu;
 
     [Header("Wall Kick")]
     [SerializeField] private float coyoteTime = 0.2f;
@@ -79,6 +85,7 @@ public class PlayerMovement : MonoBehaviour
         grapple = playerControls.Player.Grapple;
         kick = playerControls.Player.Kick;
         hone = playerControls.Player.Hone;
+        pause = playerControls.Player.Pause;
 
         curElapsedTimeStunned = stunTimeOnHit;
 
@@ -92,6 +99,7 @@ public class PlayerMovement : MonoBehaviour
         grapple.Enable();
         kick.Enable();
         hone.Enable();
+        pause.Enable();
     }
 
     private void OnDisable()
@@ -100,6 +108,7 @@ public class PlayerMovement : MonoBehaviour
         grapple.Disable();
         kick.Disable();
         hone.Disable();
+        pause.Disable();
     }
 
     private void Update()
@@ -128,6 +137,9 @@ public class PlayerMovement : MonoBehaviour
 
             if (hone.WasReleasedThisFrame())
                 isTurning = false;
+
+            if (pause.WasPressedThisFrame())
+                PauseGame();
         }
         else
         {
@@ -364,5 +376,25 @@ public class PlayerMovement : MonoBehaviour
     public void StartWallKickGrace()
     {
         wallKickGraceTimer = wallKickGraceTime;
+    }
+
+    public void PauseGame()
+    {
+        if (paused)
+        {
+            paused = false;
+            Time.timeScale = 1f;
+        }
+        else
+        {
+            paused = true;
+            Time.timeScale = 0;
+        }
+        pauseMenu.GameObject().SetActive(paused);
+    }
+
+    public void QuitToMainMenu(string scene)
+    {
+        SceneManager.LoadScene(scene);
     }
 }

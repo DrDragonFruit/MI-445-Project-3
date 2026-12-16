@@ -8,6 +8,7 @@ public class GrappleableEnemy : MonoBehaviour
     private BigBoyEnemy bigBoyEnemy;
     private DodgerEnemy dodgerEnemy;
     private RoombaEnemy roombaEnemy;
+    private Transform enemyTransform;
 
     [SerializeField] private LayerMask wallLayers;
 
@@ -25,6 +26,8 @@ public class GrappleableEnemy : MonoBehaviour
         bigBoyEnemy = GetComponent<BigBoyEnemy>();
         dodgerEnemy = GetComponent<DodgerEnemy>();
         roombaEnemy = GetComponent<RoombaEnemy>();
+
+        enemyTransform = transform;
     }
 
     public void StartPull()
@@ -124,12 +127,69 @@ public class GrappleableEnemy : MonoBehaviour
 
         bool hitWall = (wallLayers.value & (1 << collision.gameObject.layer)) != 0;
 
-        bool hitEnemy = (collision.gameObject.GetComponent<BasicEnemy>() != null || collision.gameObject.GetComponent<RangerEnemy>() != null);
+        bool hitEnemy = collision.gameObject.GetComponent<BasicEnemy>() != null || collision.gameObject.GetComponent<RangerEnemy>() != null || collision.gameObject.GetComponent<RoombaEnemy>() != null || collision.gameObject.GetComponent<BigBoyEnemy>() != null || gameObject.GetComponent<DodgerEnemy>() != null;
 
         if (hitEnemy)
-            Destroy(collision.gameObject);
+        {
+            if (collision.gameObject.GetComponent<BasicEnemy>() != null)
+            {
+                collision.gameObject.GetComponent<BasicEnemy>().Die();
+            }
+            if (collision.gameObject.GetComponent<RangerEnemy>() != null)
+            {
+                collision.gameObject.GetComponent<RangerEnemy>().Die();
+            }
+            if (collision.gameObject.GetComponent<RoombaEnemy>() != null)
+            {
+                collision.gameObject.GetComponent<RoombaEnemy>().Die();
+            }
+            if (collision.gameObject.GetComponent<BigBoyEnemy>() != null)
+            {
+                collision.gameObject.GetComponent<BigBoyEnemy>().Die();
+            }
+            if (collision.gameObject.GetComponent<DodgerEnemy>() != null)
+            {
+                collision.gameObject.GetComponent<DodgerEnemy>().Die();
+            }
+        }
+        
 
         if (hitWall || hitEnemy)
-            Destroy(gameObject);
+        {
+            if (basicEnemy != null)
+            basicEnemy.Die();
+
+            if (rangerEnemy != null)
+            rangerEnemy.Die();
+
+            if (roombaEnemy != null)
+            roombaEnemy.Die();
+
+            if (bigBoyEnemy != null)
+            bigBoyEnemy.Die();
+
+            if (dodgerEnemy != null)
+            dodgerEnemy.Die();
+        }
+    }
+    public void Update()
+    {
+        if (isThrown)
+        {
+            if (basicEnemy != null)
+            basicEnemy.SplatterPaint(enemyTransform, 10);
+
+            if (rangerEnemy != null)
+            rangerEnemy.SplatterPaint(enemyTransform, 10);
+
+            if (roombaEnemy != null)
+            roombaEnemy.SplatterPaint(enemyTransform, 10);
+
+            if (bigBoyEnemy != null)
+            bigBoyEnemy.SplatterPaint(enemyTransform, 10);
+
+            if (dodgerEnemy != null)
+            dodgerEnemy.SplatterPaint(enemyTransform, 10);
+        }
     }
 }

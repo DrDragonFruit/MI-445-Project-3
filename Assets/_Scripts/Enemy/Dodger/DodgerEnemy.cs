@@ -138,7 +138,7 @@ public class DodgerEnemy : MonoBehaviour
     }
 
     // When an enemy dies, update the score and create a paint splatter before destroying the enemy
-    void Die()
+    public void Die()
     {
         UpdateScore();
         SplatterPaint(enemyTransform, splatSize);
@@ -152,7 +152,7 @@ public class DodgerEnemy : MonoBehaviour
     }
 
     // Create paint splatter on the ground
-    void SplatterPaint(Transform transform, float stampsize)
+    public void SplatterPaint(Transform transform, float stampsize)
     {
         paintManager.CreateSplatter(enemyTransform, stampsize);
     }

@@ -98,7 +98,7 @@ public class BasicEnemy : MonoBehaviour
     }
 
     // When an enemy dies, update the score and create a paint splatter before destroying the enemy
-    void Die()
+    public void Die()
     {
         UpdateScore();
         SplatterPaint(enemyTransform, 40);
@@ -114,7 +114,7 @@ public class BasicEnemy : MonoBehaviour
     // Create paint splatter on the ground
     public void SplatterPaint(Transform transform, float stampsize)
     {
-        paintManager.CreateSplatter(enemyTransform, 40);
+        paintManager.CreateSplatter(enemyTransform, stampsize);
     }
 
     // Knockback the enemy a distance

@@ -28,6 +28,8 @@ public class TylerTasticScore : MonoBehaviour
     private double elapsedTime;
     [SerializeField] private PaintTracker paintTracker;
 
+
+
     //bost brocessing
     [SerializeField] private Volume postProcessVolume;
     private ChromaticAberration _chromaticAberration;
@@ -130,6 +132,11 @@ public class TylerTasticScore : MonoBehaviour
     public float accessCurrentScore()
     {
         return floatCurrentRankNumber;
+    }
+
+    public int AccessCurrentRank()
+    {
+        return CurrentRankNumber;
     }
 
 }

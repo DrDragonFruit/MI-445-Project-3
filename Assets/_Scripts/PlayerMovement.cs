@@ -42,6 +42,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float coyoteTime = 0.2f;
     [SerializeField] private float kickRange = 3f;
     [SerializeField] private LayerMask wallLayer;
+    [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private Camera mainCamera;
     [SerializeField] private float wallKickGraceTime = 0.3f;
     private float wallKickGraceTimer = 0f;
@@ -321,6 +322,16 @@ public class PlayerMovement : MonoBehaviour
         float radius = circle.radius * Mathf.Max(Mathf.Abs(transform.lossyScale.x), Mathf.Abs(transform.lossyScale.y)) * 0.8f;
 
         RaycastHit2D hit = Physics2D.CircleCast(circle.bounds.center, radius, forward, kickRange, wallLayer);
+        RaycastHit2D hitEnemy = Physics2D.CircleCast(circle.bounds.center, radius, forward, kickRange, enemyLayer);
+
+        if (hitEnemy.collider != null)
+        {
+            if (hitEnemy.collider.gameObject.GetComponentInParent<KickableEnemy>() != null) 
+            {
+                hitEnemy.collider.gameObject.GetComponentInParent<KickableEnemy>().Launch(transform.right, 5);
+            }
+            animatior.SetTrigger("Kicked");
+        }
 
         if (hit.collider == null)
             return;

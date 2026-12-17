@@ -14,4 +14,9 @@ public class timer : MonoBehaviour
         TimeSpan time = TimeSpan.FromSeconds(elapsedTime);
         timerText.text = time.ToString(@"mm\:ss\.ff");
     }
+
+    public string GetCurrentTime()
+    {
+        return timerText.text;
+    }
 }

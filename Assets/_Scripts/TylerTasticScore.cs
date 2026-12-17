@@ -132,4 +132,8 @@ public class TylerTasticScore : MonoBehaviour
         return floatCurrentRankNumber;
     }
 
+    public Sprite GetStyleSprite()
+    {
+        return StyleMeterText.sprite;
+    }
 }

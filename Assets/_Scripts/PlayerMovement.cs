@@ -341,7 +341,7 @@ public class PlayerMovement : MonoBehaviour
         {
             if (hitEnemy.collider.gameObject.GetComponentInParent<KickableEnemy>() != null)
             {
-                hitEnemy.collider.gameObject.GetComponentInParent<KickableEnemy>().Launch(transform.right, 5);
+                hitEnemy.collider.gameObject.GetComponentInParent<KickableEnemy>().Launch(transform.right, Mathf.Max(5.0f,currentSpeed), hitEnemy);
             }
             animatior.SetTrigger("Kicked");
         }

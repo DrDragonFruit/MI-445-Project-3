@@ -3,7 +3,11 @@ using UnityEngine;
 public class KickableEnemy : MonoBehaviour
 {
     private Rigidbody2D rb;
+    private BasicEnemy basicEnemy;
+    private RangerEnemy rangerEnemy;
+    private BigBoyEnemy bigBoyEnemy;
     private RoombaEnemy roombaEnemy;
+    private DodgerEnemy dodgerEnemy;
 
     [SerializeField] private LayerMask wallLayers;
 
@@ -12,16 +16,43 @@ public class KickableEnemy : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        basicEnemy = GetComponent<BasicEnemy>();
+        rangerEnemy = GetComponent<RangerEnemy>();
+        bigBoyEnemy = GetComponent<BigBoyEnemy>();
         roombaEnemy = GetComponent<RoombaEnemy>();
+        dodgerEnemy = GetComponent<DodgerEnemy>();
     }
 
-    public void Launch(Vector2 direction, float speed)
+    public void Launch(Vector2 direction, float speed, RaycastHit2D hitEnemy)
     {
         isLaunched = true;
+
+        if (basicEnemy != null)
+        {
+            basicEnemy.Die();
+        }
+
+        if (rangerEnemy != null)
+        {
+            rangerEnemy.Die();
+        }
+
+        if (bigBoyEnemy != null)
+        {
+            if (hitEnemy.collider.gameObject.GetComponent<BigBoyHitSpot>() != null)
+            {
+                bigBoyEnemy.Die();
+            }
+        }
 
         if (roombaEnemy != null)
         {
             roombaEnemy.Launch();
+        }
+
+        if (dodgerEnemy != null)
+        {
+            dodgerEnemy.Die();
         }
 
         transform.SetParent(null);
@@ -65,7 +96,7 @@ public class KickableEnemy : MonoBehaviour
                 collision.gameObject.GetComponent<DodgerEnemy>().Die();
             }
         }
-        
+
         if (hitWall || hitEnemy)
         {
             if (roombaEnemy != null)

@@ -23,7 +23,7 @@ public class KickableEnemy : MonoBehaviour
         dodgerEnemy = GetComponent<DodgerEnemy>();
     }
 
-    public void Launch(Vector2 direction, float speed)
+    public void Launch(Vector2 direction, float speed, RaycastHit2D hitEnemy)
     {
         isLaunched = true;
 
@@ -39,7 +39,10 @@ public class KickableEnemy : MonoBehaviour
 
         if (bigBoyEnemy != null)
         {
-            bigBoyEnemy.Die();
+            if (hitEnemy.collider.gameObject.GetComponent<BigBoyHitSpot>() != null)
+            {
+                bigBoyEnemy.Die();
+            }
         }
 
         if (roombaEnemy != null)

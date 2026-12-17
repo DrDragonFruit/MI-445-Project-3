@@ -8,6 +8,7 @@ using UnityEngine.Android;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 using static UnityEngine.LowLevelPhysics2D.PhysicsShape;
 
 public class PlayerMovement : MonoBehaviour
@@ -57,16 +58,11 @@ public class PlayerMovement : MonoBehaviour
     private bool isTurning;
 
     [Header("Camera")]
-    [SerializeField] private CinemachineCamera cinemachineCamera;
-    [SerializeField] private CinemachineImpulseSource impulseSource;
-    [SerializeField] private CinemachineBasicMultiChannelPerlin cameraNoise;
-    [SerializeField] private float rumblePerLevel = 0.1f;
-    [SerializeField] private float rumbleSmoothSpeed = 5f;
-    [SerializeField] private float baseZoom = 5f;
-    [SerializeField] private float zoomPerLevel = 1.5f;
-    [SerializeField] private float zoomSpeed = 3f;
+    [SerializeField] private CameraController cameraController;
+    private bool floorCleared = false;
 
     public float CurrentSpeed => currentSpeed;
+    public int CurrentMaxSpeed => currentMaxSpeed;
 
     private float curElapsedTimeStunned = 0.0f;
 
@@ -146,9 +142,6 @@ public class PlayerMovement : MonoBehaviour
         {
             curElapsedTimeStunned += Time.deltaTime;
         }
-
-        UpdateCameraZoom();
-        UpdateCameraRumble();
     }
 
     private void FixedUpdate()
@@ -326,7 +319,7 @@ public class PlayerMovement : MonoBehaviour
 
         if (hitEnemy.collider != null)
         {
-            if (hitEnemy.collider.gameObject.GetComponentInParent<KickableEnemy>() != null) 
+            if (hitEnemy.collider.gameObject.GetComponentInParent<KickableEnemy>() != null)
             {
                 hitEnemy.collider.gameObject.GetComponentInParent<KickableEnemy>().Launch(transform.right, 5);
             }
@@ -366,22 +359,9 @@ public class PlayerMovement : MonoBehaviour
         isTurning = true;
     }
 
-    private void UpdateCameraZoom()
-    {
-        float targetZoom = baseZoom + currentMaxSpeed * zoomPerLevel;
-
-        cinemachineCamera.Lens.OrthographicSize = Mathf.Lerp(cinemachineCamera.Lens.OrthographicSize, targetZoom, zoomSpeed * Time.deltaTime);
-    }
-
     public void TriggerCameraShake(float intensity)
     {
-        impulseSource.GenerateImpulse(intensity);
-    }
-
-    private void UpdateCameraRumble()
-    {
-        float targetRumble = currentMaxSpeed * rumblePerLevel;
-        cameraNoise.AmplitudeGain = Mathf.Lerp(cameraNoise.AmplitudeGain, targetRumble, rumbleSmoothSpeed * Time.deltaTime);
+        cameraController.TriggerCameraShake(intensity);
     }
 
     public void StartWallKickGrace()
@@ -407,5 +387,15 @@ public class PlayerMovement : MonoBehaviour
     public void QuitToMainMenu(string scene)
     {
         SceneManager.LoadScene(scene);
+    }
+
+    public void FloorClear(float finalCameraPosition)
+    {
+        if (floorCleared)
+            return;
+
+        floorCleared = true;
+
+        cameraController.FloorClear(finalCameraPosition);
     }
 }

@@ -1156,6 +1156,8 @@ MonoBehaviour:
   floatCurrentRankNumber: 7
   CurrentPaintPercent: 0
   paintTracker: {fileID: 0}
+  defaultCursor: {fileID: 2800000, guid: d33e21efbbad2504c8f95bcec5557039, type: 3}
+  grappleableCursor: {fileID: 2800000, guid: 3def9be383faef545830a33a9c28ae75, type: 3}
   postProcessVolume: {fileID: 0}
   lerpSpeed: 5
 --- !u!222 &741223631171399391

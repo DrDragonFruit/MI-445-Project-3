@@ -7,6 +7,8 @@ using TMPro;
 using System;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.InputSystem;
+using System.Drawing;
 
 
 public class TylerTasticScore : MonoBehaviour
@@ -29,6 +31,7 @@ public class TylerTasticScore : MonoBehaviour
     private Image StyleMeterText;
     private double elapsedTime;
     [SerializeField] private PaintTracker paintTracker;
+    [SerializeField] private Texture2D defaultCursor, grappleableCursor;
 
 
 
@@ -54,6 +57,7 @@ public class TylerTasticScore : MonoBehaviour
         {
             startPaintScoring = true;
         }
+        UpdateCursor();
         UpdateChromaticAberration();
         UpdateStyleBar();
         UpdateRoomPaintPercentage();
@@ -152,6 +156,32 @@ public class TylerTasticScore : MonoBehaviour
         }
     }
 
+    private void UpdateCursor()
+    {
+        /*if (Mouse.current == null)
+        {
+            return;
+        }*/
+        Vector3 mousepos = Mouse.current.position.ReadValue();
+        mousepos.z = 10f;
+        Vector3 worldpos = Camera.main.ScreenToWorldPoint(mousepos);
+
+
+
+
+        if (Physics.Raycast(worldpos, Vector3.down, 5f, 3) || Physics.Raycast(worldpos, Vector3.down, 5f, 6))
+        {
+            Debug.Log("Yo I hit something");
+            Cursor.SetCursor(grappleableCursor, Vector2.zero, CursorMode.Auto);
+        }
+        else
+        {
+            Cursor.SetCursor(defaultCursor, Vector2.zero, CursorMode.Auto);
+        }
+
+
+    }
+
     public float accessCurrentScore()
     {
         return floatCurrentRankNumber;
@@ -161,5 +191,4 @@ public class TylerTasticScore : MonoBehaviour
     {
         return CurrentRankNumber;
     }
-
 }

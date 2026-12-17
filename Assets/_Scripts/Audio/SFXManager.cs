@@ -6,5 +6,4 @@ public class SFXManager : MonoBehaviour
     {
         Instantiate(prefab, transform);
     }
-
 }

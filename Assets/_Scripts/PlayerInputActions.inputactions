@@ -17,6 +17,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Slow",
+                    "type": "Button",
+                    "id": "e53f2e71-db0d-4c20-80c3-5828355439d5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Grapple",
                     "type": "Button",
                     "id": "6e70cbd8-dfe7-4fb9-9133-2b22cae50687",
@@ -110,6 +120,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Pause",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "f750ef47-a739-44eb-8204-dde3be1c2767",
+                    "path": "<Keyboard>/s",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Slow",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -1,7 +1,10 @@
+using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 using UnityEngine.Audio;
+using UnityEngine.UI;
 
 public class LevelMusicPlayer : MonoBehaviour
 {    
@@ -14,7 +17,15 @@ public class LevelMusicPlayer : MonoBehaviour
     [SerializeField] private float activeJump = -10f;
 
     [SerializeField] private int rank = 7;
-    
+
+    [SerializeField] private float masterVol = 0f;
+    [SerializeField] private float sfxVol = 0f;
+    [SerializeField] private float musicVol = 0f;
+
+    [SerializeField] private Slider masterSlider;
+    [SerializeField] private Slider sfxSlider;
+    [SerializeField] private Slider musicSlider;
+
     [SerializeField] private float gVol;
     [SerializeField] private float dVol;
     [SerializeField] private float cVol;
@@ -23,11 +34,45 @@ public class LevelMusicPlayer : MonoBehaviour
     [SerializeField] private float sVol;
     [SerializeField] private float pVol;
 
-    
+    private const string MasterPrefKey = "MasterVolumeDB";
+    private const string SFXPrefKey = "SFXVolumeDB";
+    private const string MusicPrefKey = "MusicVolumeDB";
 
+    private void Start()
+    {
+        masterVol = PlayerPrefs.GetFloat(MasterPrefKey, 0f);
+        sfxVol = PlayerPrefs.GetFloat(SFXPrefKey, 0f);
+        musicVol = PlayerPrefs.GetFloat(MusicPrefKey, 0f);
+
+        mixer.SetFloat("masterVolume", masterVol);
+        mixer.SetFloat("sfxVolume", sfxVol);
+        mixer.SetFloat("musicVolume", musicVol);
+
+        if (masterSlider != null)
+        {
+            masterSlider.SetValueWithoutNotify(masterVol);
+            masterSlider.onValueChanged.AddListener(SetMasterVolume);
+        }
+
+        if (sfxSlider != null)
+        {
+            sfxSlider.SetValueWithoutNotify(sfxVol);
+            sfxSlider.onValueChanged.AddListener(SetSFXVolume);
+        }
+
+        if (musicSlider != null)
+        {
+            musicSlider.SetValueWithoutNotify(musicVol);
+            musicSlider.onValueChanged.AddListener(SetMusicVolume);
+        }
+    }
 
     void FixedUpdate()
-    { 
+    {
+
+        if (TTS == null)
+            return;
+
         rank = TTS.AccessCurrentRank();
         //rank block g
         mixer.GetFloat("volumeG", out gVol);
@@ -134,5 +179,35 @@ public class LevelMusicPlayer : MonoBehaviour
 
         mixer.SetFloat("volumeP", pVol);
 
+    }
+
+    public void SetMusicVolume(float volume)
+    {
+        musicVol = volume;
+
+        mixer.SetFloat("musicVolume", musicVol);
+
+        PlayerPrefs.SetFloat(MusicPrefKey, musicVol);
+        PlayerPrefs.Save();
+    }
+
+    public void SetMasterVolume(float volume)
+    {
+        masterVol = volume;
+
+        mixer.SetFloat("masterVolume", masterVol);
+
+        PlayerPrefs.SetFloat(MasterPrefKey, masterVol);
+        PlayerPrefs.Save();
+    }
+
+    public void SetSFXVolume(float volume)
+    {
+        sfxVol = volume;
+
+        mixer.SetFloat("sfxVolume", sfxVol);
+
+        PlayerPrefs.SetFloat(SFXPrefKey, sfxVol);
+        PlayerPrefs.Save();
     }
 }

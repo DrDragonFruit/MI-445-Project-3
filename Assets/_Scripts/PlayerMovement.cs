@@ -28,6 +28,7 @@ public class PlayerMovement : MonoBehaviour
 
     public PlayerInputActions playerControls;
     private InputAction move;
+    private InputAction slow;
     public InputAction grapple;
     private InputAction kick;
     private InputAction hone;
@@ -38,6 +39,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private GrapplingGun grapplingGun;
     public Animator animatior;
     [SerializeField] private GameObject pauseMenu;
+    [SerializeField] private GameObject settingsMenu;
 
     [Header("Wall Kick")]
     [SerializeField] private float coyoteTime = 0.2f;
@@ -60,6 +62,7 @@ public class PlayerMovement : MonoBehaviour
     [Header("Camera")]
     [SerializeField] private CameraController cameraController;
     private bool floorCleared = false;
+    private bool isSettingsOpen = false;
 
     public float CurrentSpeed => currentSpeed;
     public int CurrentMaxSpeed => currentMaxSpeed;
@@ -83,6 +86,7 @@ public class PlayerMovement : MonoBehaviour
         kick = playerControls.Player.Kick;
         hone = playerControls.Player.Hone;
         pause = playerControls.Player.Pause;
+        slow = playerControls.Player.Slow;
 
         curElapsedTimeStunned = stunTimeOnHit;
 
@@ -93,6 +97,7 @@ public class PlayerMovement : MonoBehaviour
     private void OnEnable()
     {
         move.Enable();
+        slow.Enable();
         grapple.Enable();
         kick.Enable();
         hone.Enable();
@@ -102,6 +107,7 @@ public class PlayerMovement : MonoBehaviour
     private void OnDisable()
     {
         move.Disable();
+        slow.Disable();
         grapple.Disable();
         kick.Disable();
         hone.Disable();
@@ -168,10 +174,24 @@ public class PlayerMovement : MonoBehaviour
 
         if (curElapsedTimeStunned >= stunTimeOnHit)
         {
-            float acceleration = horizontalInput != 0 ? movementSpeed : deceleration;
-            float targetSpeed = horizontalInput * maxSpeeds[currentMaxSpeed];
+            if (slow.IsPressed())
+            {
+                // Decelerate when holding S
+                currentSpeed = Mathf.MoveTowards(
+                    currentSpeed,
+                    0f,
+                    deceleration * Time.fixedDeltaTime);
+            }
+            else if (horizontalInput > 0)
+            {
+                // Accelerate when holding W
+                currentSpeed = Mathf.MoveTowards(
+                    currentSpeed,
+                    maxSpeeds[currentMaxSpeed],
+                    movementSpeed * Time.fixedDeltaTime);
+            }
 
-            currentSpeed = Mathf.MoveTowards(currentSpeed, targetSpeed, acceleration * Time.fixedDeltaTime);
+            // If neither key is pressed, maintain currentSpeed.
 
             animatior.SetFloat("Speed", currentSpeed);
 
@@ -371,21 +391,44 @@ public class PlayerMovement : MonoBehaviour
 
     public void PauseGame()
     {
-        if (paused)
+        if (paused && !isSettingsOpen)
         {
             paused = false;
             Time.timeScale = 1f;
+            pauseMenu.GameObject().SetActive(paused);
         }
         else
         {
             paused = true;
             Time.timeScale = 0;
+            if (!isSettingsOpen)
+                pauseMenu.GameObject().SetActive(paused);
         }
-        pauseMenu.GameObject().SetActive(paused);
+    }
+
+    public void SettingsMenu(bool open)
+    {
+        if (open)
+        {
+            isSettingsOpen = false;
+            pauseMenu.GameObject().SetActive(true);
+            settingsMenu.gameObject.SetActive(false);
+        }
+        else
+        {
+            isSettingsOpen = true;
+            pauseMenu.GameObject().SetActive(false);
+            settingsMenu.gameObject.SetActive(true);
+        }
     }
 
     public void QuitToMainMenu(string scene)
     {
+        if (paused)
+        {
+            Time.timeScale = 1f;
+        }
+
         SceneManager.LoadScene(scene);
     }
 

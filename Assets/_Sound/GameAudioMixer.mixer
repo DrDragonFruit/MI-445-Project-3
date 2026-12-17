@@ -179,10 +179,16 @@ AudioMixerController:
     name: volumeD
   - guid: 1cd154251989ecb4d9bb9b18a6a9cd45
     name: volumeG
+  - guid: 6471947a26900d84fbb347eec3956c3f
+    name: masterVolume
+  - guid: f39e9bab0f2b0664a8a255f8fe43cfaf
+    name: musicVolume
   - guid: 910099539f9192041bb6633d317e78e8
     name: volumeP
   - guid: 665caeabbf8acb3429e074462dc3cf19
     name: volumeS
+  - guid: fd53e27461cd74249836284f1ebf013b
+    name: sfxVolume
   m_AudioMixerGroupViews:
   - guids:
     - 65a55e639422faf4d803460801bad812
@@ -250,6 +256,7 @@ AudioMixerSnapshotController:
     adaf1ab727ffe284bb51a13d7ecc5beb: -80
     4d4fca18fc02fa24393df090e68faee0: -80
     360589fa9271874449013a0fcbc40120: -80
+    f39e9bab0f2b0664a8a255f8fe43cfaf: -0.39762527
     665caeabbf8acb3429e074462dc3cf19: -80
     497e4b1cb00a03e40a6c4d6dc10b26ac: -80
     9ab2316c398fd5845b01cd159b59e36e: 0.04171297

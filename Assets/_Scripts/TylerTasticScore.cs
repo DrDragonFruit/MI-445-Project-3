@@ -12,7 +12,9 @@ using UnityEngine.Rendering.Universal;
 public class TylerTasticScore : MonoBehaviour
 {
     [SerializeField] private Sprite Generated, Dithered, Crunched, Brushed, Artistic, Stylized, Picteresque;
-    [SerializeField] private Image StyleBar, RoomPaintPercentage;
+    [SerializeField] private Image StyleBar, RoomPaintPercentage, faceplate;
+    [SerializeField] private GameObject RoomclearGO, RoomclearArrow;
+    [SerializeField] private Sprite faceplateGenerated, faceplateDithered, faceplateCrunched, faceplateBrushed, faceplateArtistic, faceplateStylized, faceplatePicteresque;
     [SerializeField] private float ParTime;
     [SerializeField] private int ParRank;
     [Range(0f, 1f)]
@@ -57,7 +59,10 @@ public class TylerTasticScore : MonoBehaviour
         UpdateRoomPaintPercentage();
     }
 
-    
+    public Sprite GetStyleSprite()
+    {
+        return StyleMeterText.sprite;
+    }
         
 
 
@@ -81,30 +86,37 @@ public class TylerTasticScore : MonoBehaviour
         if (CurrentRankNumber == 7)
         {
             StyleMeterText.sprite = Generated;
+            faceplate.sprite = faceplateGenerated;
         }
         else if (CurrentRankNumber == 6)
         {
             StyleMeterText.sprite = Dithered;
+            faceplate.sprite = faceplateDithered;
         }
         else if (CurrentRankNumber == 5)
         {
             StyleMeterText.sprite = Crunched;
+            faceplate.sprite = faceplateCrunched;
         }
         else if (CurrentRankNumber == 4)
         {
             StyleMeterText.sprite = Brushed;
+            faceplate.sprite = faceplateBrushed;
         }
         else if (CurrentRankNumber == 3)
         {
             StyleMeterText.sprite = Artistic;
+            faceplate.sprite = faceplateArtistic;
         }
         else if (CurrentRankNumber == 2)
         {
             StyleMeterText.sprite = Stylized;
+            faceplate.sprite = faceplateStylized;
         }
         else if (CurrentRankNumber == 1)
         {
             StyleMeterText.sprite = Picteresque;
+            faceplate.sprite = faceplatePicteresque;
         }
     }
 
@@ -127,6 +139,17 @@ public class TylerTasticScore : MonoBehaviour
     private void UpdateRoomPaintPercentage()
     {
         RoomPaintPercentage.fillAmount = paintTracker.accessTotalPaintedPixels() / (paintTracker.accessCanvasPixels());
+        
+        if (paintTracker.accessTotalPaintedPixels() / (paintTracker.accessCanvasPixels()) == 0f)
+        {
+            RoomclearGO.SetActive(true);
+            RoomclearArrow.SetActive(true);
+        }
+        else
+        {
+            RoomclearGO.SetActive(false);
+            RoomclearArrow.SetActive(false);
+        }
     }
 
     public float accessCurrentScore()

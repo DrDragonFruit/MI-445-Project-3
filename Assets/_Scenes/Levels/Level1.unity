@@ -3423,7 +3423,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 231411302}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -2428968423796274981, guid: 92b0824319a7a5d44ab709cbe1afdb71, type: 2}
   m_audioClip: {fileID: 0}
@@ -270707,7 +270707,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: ed522a79aeba7fb41b4549ef09aef59f, type: 2}
   m_Color: {r: 0.45911938, g: 0.45911938, b: 0.45911938, a: 0.68235296}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -322721,7 +322721,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &697484879
 RectTransform:
   m_ObjectHideFlags: 0
@@ -325067,10 +325067,26 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -3156109055899777501, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
+      propertyPath: TTS
+      value: 
+      objectReference: {fileID: 1515120188}
+    - target: {fileID: 1654152477722971566, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: cc89c0dd932275e40a705f92f97d7179, type: 3}
+    - target: {fileID: 4607565295692360165, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: cc89c0dd932275e40a705f92f97d7179, type: 3}
     - target: {fileID: 5565860310508822089, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
       propertyPath: m_Name
       value: LevelAudioHandler
       objectReference: {fileID: 0}
+    - target: {fileID: 5613774856742188494, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: f28b23262150992448e5df4891b7203b, type: 3}
     - target: {fileID: 6566699528904363661, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11.03271
@@ -325111,6 +325127,22 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6709602462192965539, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 91a975cfa4faeeb4a89d3c117f764e48, type: 3}
+    - target: {fileID: 7623927231110756614, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 6c0bfbfaa248e4a4a8e7d3d1ff7cb823, type: 3}
+    - target: {fileID: 8257716422432960460, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: f28b23262150992448e5df4891b7203b, type: 3}
+    - target: {fileID: 8331702432058816642, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
+      propertyPath: m_Resource
+      value: 
+      objectReference: {fileID: 8300000, guid: 91a975cfa4faeeb4a89d3c117f764e48, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -469733,6 +469765,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerUI
       objectReference: {fileID: 0}
+    - target: {fileID: 5564792864131147970, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5564792864131147970, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 5564792864131147970, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 199
+      objectReference: {fileID: 0}
+    - target: {fileID: 6609150443254290650, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
+      propertyPath: paintTracker
+      value: 
+      objectReference: {fileID: 1140076153}
     - target: {fileID: 6672566900260863356, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
       propertyPath: m_LocalPosition.z
       value: -1.0000032
@@ -469752,6 +469800,10 @@ PrefabInstance:
     - target: {fileID: 6672566900260863356, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 5.924
+      objectReference: {fileID: 0}
+    - target: {fileID: 7346085086630752555, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7760969450790083041, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
       propertyPath: ParRank

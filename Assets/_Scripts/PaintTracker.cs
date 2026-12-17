@@ -55,6 +55,11 @@ public class PaintTracker : MonoBehaviour
         return mapWidePaintedPixels;
     }
 
+    public GameObject accessCurrentCanvas()
+    {
+        return currentCanvas;
+    }
+
     public void updateCanvas()
     {
         c += 1;

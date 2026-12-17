@@ -250829,6 +250829,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2483740041754180278, guid: e705cd9a84963384a8175e44e4912974, type: 3}
+      propertyPath: currentCanvas
+      value: 
+      objectReference: {fileID: 1549677098}
+    - target: {fileID: 2483740041754180278, guid: e705cd9a84963384a8175e44e4912974, type: 3}
       propertyPath: paintCanvasses.Array.size
       value: 8
       objectReference: {fileID: 0}
@@ -304957,7 +304961,7 @@ AudioSource:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1035953245}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -2428968423796274981, guid: 92b0824319a7a5d44ab709cbe1afdb71, type: 2}
   m_audioClip: {fileID: 0}
@@ -306085,7 +306089,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 2100000, guid: ed522a79aeba7fb41b4549ef09aef59f, type: 2}
   m_Color: {r: 0.45911938, g: 0.45911938, b: 0.45911938, a: 0.68235296}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
@@ -423564,6 +423568,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -3156109055899777501, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
+      propertyPath: TTS
+      value: 
+      objectReference: {fileID: 384035084}
     - target: {fileID: 5565860310508822089, guid: 04ab637d900d5de4fb72bcc9302ad74a, type: 3}
       propertyPath: m_Name
       value: LevelAudioHandler
@@ -428670,6 +428678,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6609150443254290650, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
+      propertyPath: paintTracker
+      value: 
+      objectReference: {fileID: 1140076153}
     - target: {fileID: 7760969450790083041, guid: 6345353fa161a3e45a5c2736ea40218e, type: 3}
       propertyPath: ParRank
       value: 4

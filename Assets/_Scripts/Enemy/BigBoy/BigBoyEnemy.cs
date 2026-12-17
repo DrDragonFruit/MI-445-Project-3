@@ -209,7 +209,7 @@ public class BigBoyEnemy : MonoBehaviour
             }
 
             // Stun the player for being hit and damage the enemy
-            player.GetComponent<PlayerMovement>().HitByEnemy();
+            player.GetComponent<PlayerMovement>().StopMovement();
             Hit(false);
 
             // Reset velocity of enemy so it doesn't go flying off infinitely

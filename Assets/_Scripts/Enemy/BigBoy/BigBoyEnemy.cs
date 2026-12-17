@@ -16,6 +16,11 @@ public class BigBoyEnemy : MonoBehaviour
     [SerializeField] private float pointYield = 100.0f;
     [Tooltip("Turn speed in degrees/second")]
     [SerializeField] private float turnSpeed = 10.0f;
+    [SerializeField] private float splatSize = 50.0f;
+    [SerializeField] private bool isBarrel = false;
+    [SerializeField] Animator animator;
+    [SerializeField] PaintManager paintManager;
+    [SerializeField] Transform enemyTransform;
 
     [Tooltip("When enemy is hit, it is knocked back")]
     [SerializeField] private bool knockbackEnemyOnHit = true;
@@ -145,10 +150,10 @@ public class BigBoyEnemy : MonoBehaviour
     }
 
     // When an enemy dies, update the score and create a paint splatter before destroying the enemy
-    void Die()
+    public void Die()
     {
         UpdateScore();
-        SplatterPaint();
+        SplatterPaint(enemyTransform, splatSize);
         Destroy(gameObject);
     }
 
@@ -159,9 +164,9 @@ public class BigBoyEnemy : MonoBehaviour
     }
 
     // Create paint splatter on the ground
-    void SplatterPaint()
+    public void SplatterPaint(Transform transform, float stampsize)
     {
-        
+        paintManager.CreateSplatter(enemyTransform, stampsize);
     }
 
     // Knockback the enemy a distance
@@ -193,17 +198,24 @@ public class BigBoyEnemy : MonoBehaviour
     }
 
     // Runs when the attackSpot object is hit by the player
-    public void AttackCollision()
+    public void AttackCollision(Collision2D collision)
     {
-        
-        // Stun the player for being hit and damage the enemy
-        player.GetComponent<PlayerMovement>().HitByEnemy();
-        Hit(false);
+        if ((collision.gameObject == player && GetComponent<GrappleableEnemy>().CanGrapple && !isBarrel) || (collision.gameObject.GetComponent<DodgerEnemy>() != null && GetComponent<GrappleableEnemy>().isThrown))
+        {
+            if (collision.gameObject.GetComponent<BasicEnemy>() != null)
+            {
+                Destroy(collision.gameObject);
+                return;
+            }
 
-        // Reset velocity of enemy so it doesn't go flying off infinitely
-        rb.linearVelocity = Vector2.zero;
-        rb.angularVelocity = 0f;
-        
+            // Stun the player for being hit and damage the enemy
+            player.GetComponent<PlayerMovement>().HitByEnemy();
+            Hit(false);
+
+            // Reset velocity of enemy so it doesn't go flying off infinitely
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+        }
     }
 
     void Attack()

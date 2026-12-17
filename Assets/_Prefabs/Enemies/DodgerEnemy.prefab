@@ -13,7 +13,8 @@ GameObject:
   - component: {fileID: 4127923610109136088}
   - component: {fileID: 2572658119069152222}
   - component: {fileID: 3511588768341772194}
-  m_Layer: 0
+  - component: {fileID: 2461272043988577193}
+  m_Layer: 3
   m_Name: DodgerEnemy
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -181,6 +182,24 @@ MonoBehaviour:
   timeBetweenDodges: 2
   player: {fileID: 0}
   targetPlayer: 1
+--- !u!114 &2461272043988577193
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045711010440916525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b4d4ae79c4c6404eb41d1eb64e66a54, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GrappleableEnemy
+  wallLayers:
+    serializedVersion: 2
+    m_Bits: 72
+  isThrown: 0
+  isHeld: 0
+  isBeingPulled: 0
 --- !u!1 &1340704921997270859
 GameObject:
   m_ObjectHideFlags: 0
@@ -191,7 +210,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2111768766533904605}
   - component: {fileID: 7094324948493351030}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Front
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -283,7 +302,7 @@ GameObject:
   - component: {fileID: 2270661968272535464}
   - component: {fileID: 9016054225168692596}
   - component: {fileID: 8199466756805363948}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Rope
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -492,7 +511,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3152506146632932906}
   - component: {fileID: 6699077212433894324}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: FirePoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -546,3 +565,10 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   collisionOffset: 0.02
+  enemyLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  enemyHoldPoint: {fileID: 0}
+  enemyPullSpeed: 20
+  enemyPickupDistance: 0.5
+  enemyThrowSpeed: 25
